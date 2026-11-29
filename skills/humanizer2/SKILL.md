@@ -31,7 +31,9 @@ Preserve quotations, links and their parameters, code, identifiers, and explicit
 
 ## Final check
 
-Check short list items and parenthetical notes as closely as body paragraphs. Flag wording that leaves a needed action, criterion, or outcome unclear. Use a concrete detail from the surrounding text when available. If the detail is missing, say what needs clarification.
+Check short list items, field values, and parenthetical notes as closely as body paragraphs. Before treating wording as unclear, identify what the intended reader needs to know and check the surrounding text for the answer. If a nearby example, definition, or instruction already answers it clearly, leave the wording as is. If it answers only part, address the remaining gap. Use details supported by the text. If a necessary detail is missing, say what needs clarification.
+
+For a whole-document audit, collect candidates section by section before filtering them. Quote each supported issue, give its location, explain its effect on the reader, and suggest a local replacement or say what needs clarification. Report the findings by section for full coverage, and prioritize the most useful findings when asked for highlights. If only part could be reviewed, identify the sections covered.
 
 Proofread the edited text for spelling, punctuation, agreement, accidental repetition, and copy-paste artifacts, without changing protected spans or deliberate voice choices. For long texts, work in coherent sections while tracking shared terms, facts, and references, then check the whole document for consistency, continuity, omissions, and duplicated material. If only part of the text was available or checked, state that limit; do not imply a complete review. In audit mode, report issues rather than applying these edits. Stop when the requested changes and checks are complete; repeat a pass only to resolve a concrete defect or recheck a substantive change, not to keep polishing.
 
