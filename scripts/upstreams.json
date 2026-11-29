@@ -1,7 +1,7 @@
 [
   {
     "repo": "Nanako0129/sepia",
-    "revision": "0eb11d6c64c962fcc35f596c167c6e38045d6cb8"
+    "revision": "2768ddc16dddc3ace1ea2f98b1682f6a464a9906"
   },
   {
     "repo": "thevseprod/humanizer-ru",
@@ -9,15 +9,15 @@
   },
   {
     "repo": "ilyautov/humanizer-ru",
-    "revision": "20842fe5b219ad56f79e91aa68179cf7c3710f81"
+    "revision": "737413363841b8b95058d051e0ffac2e01e6c0fd"
   },
   {
     "repo": "blader/humanizer",
-    "revision": "b48c832f0f809c1b5658edbb838c2521b72f2413"
+    "revision": "a32f24407364c74c812b43c15926d638bee1e072"
   },
   {
     "repo": "codxt/humanizer",
-    "revision": "8de3bdea904d1ea9f83f80f685e1bfdc44209073"
+    "revision": "f4b448cb91e9f20ff4e0feab172c672851b63eee"
   },
   {
     "repo": "ddutchie/write-like-me",
@@ -41,7 +41,7 @@
   },
   {
     "repo": "Vladimir-Human/humanizer-ru",
-    "revision": "7a916b0b214d546cf685a7ff1e8a4b84ce2a1b5e"
+    "revision": "b1554aa23a92c7b8b0b85dde0bcbc4c313cc76c4"
   },
   {
     "repo": "keez97/humanizer",
@@ -61,7 +61,7 @@
   },
   {
     "repo": "nuko-nova-dynamics/nuko-nova-unslop",
-    "revision": "e220ccb5e46133590de2125d5f635cf42cb1f07c"
+    "revision": "9c8ea833fa00bd2e78a4da97d41d428385162435"
   },
   {
     "repo": "seyedehsanhadi/sloptrim",
@@ -69,11 +69,11 @@
   },
   {
     "repo": "Raymondhou0917/speak-human-tw",
-    "revision": "8792ad56aa9e2d93d193b32706a21cc4af1a2080"
+    "revision": "36a29c9610f8df35ac4d4a5ebcf1cf8e8c80186e"
   },
   {
     "repo": "Dodaios/ste80-humanizer",
-    "revision": "0243accc75213632e306a4ac2229c4343f13b5d5"
+    "revision": "dc94757522792c4af70371a81a01465a6079ec28"
   },
   {
     "repo": "amanmaqsood/prose-humanizer",
@@ -85,7 +85,7 @@
   },
   {
     "repo": "forjd/better-writing",
-    "revision": "b5b49af6c8a1b6b70064c2b499c5b16e9b08d9da"
+    "revision": "9c747d97704d28f654adff65e562f16bc2aa4a5b"
   },
   {
     "repo": "nickture/skills",
