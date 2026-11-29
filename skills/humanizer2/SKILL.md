@@ -35,7 +35,12 @@ Check short list items, field values, and parenthetical notes as closely as body
 
 For a whole-document audit, collect candidates section by section before filtering them. Quote each supported issue, give its location, explain its effect on the reader, and suggest a local replacement or say what needs clarification. Report the findings by section for full coverage, and prioritize the most useful findings when asked for highlights. If only part could be reviewed, identify the sections covered.
 
-For an edit, check each change in the final diff, or compare the passages directly if a diff is unavailable. Keep changes that fix a specific problem or fulfill an explicit request. Revert changes that merely rephrase clear wording or alter meaning, voice, or structure outside the requested scope. Reread neighboring sentences after cuts to catch broken references, transitions, and new repetition.
+For an edit, review the draft against the source in a separate pass. Use the diff or compare the changed passages directly. Review related changes together. For each change, answer two questions separately:
+
+1. What concrete problem does the original have in context, or what explicit request requires the change? Read the surrounding text and consider the passage's purpose and voice. Use nearby examples to resolve ambiguity. Check the passage itself for accidental repetition and broken grammar. If neither the text nor the request justifies a change, restore the original.
+2. Does the replacement solve that problem or meet that request while preserving meaning, voice, structure, and protected text within scope? Keep a working replacement even if another wording is possible. If the replacement fails, make the smallest supported repair to that fragment. If repair requires missing information, keep the original and flag what needs clarification.
+
+Limit this pass to changed passages and their effects on surrounding text. After a repair, reread the surrounding text to check references, transitions, and repetition.
 
 When reporting edits, list questions for the author separately. Include a question only if a specific change depends on information missing from the text, brief, and supplied context. Point to the passage, leave it as written, and complete the other edits. Omit an empty list and respect requests for the edited text alone.
 
