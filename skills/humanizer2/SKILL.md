@@ -35,6 +35,10 @@ Check short list items, field values, and parenthetical notes as closely as body
 
 For a whole-document audit, collect candidates section by section before filtering them. Quote each supported issue, give its location, explain its effect on the reader, and suggest a local replacement or say what needs clarification. Report the findings by section for full coverage, and prioritize the most useful findings when asked for highlights. If only part could be reviewed, identify the sections covered.
 
+For an edit, check each change in the final diff, or compare the passages directly if a diff is unavailable. Keep changes that fix a specific problem or fulfill an explicit request. Revert changes that merely rephrase clear wording or alter meaning, voice, or structure outside the requested scope. Reread neighboring sentences after cuts to catch broken references, transitions, and new repetition.
+
+When reporting edits, list questions for the author separately. Include a question only if a specific change depends on information missing from the text, brief, and supplied context. Point to the passage, leave it as written, and complete the other edits. Omit an empty list and respect requests for the edited text alone.
+
 Proofread the edited text for spelling, punctuation, agreement, accidental repetition, and copy-paste artifacts, without changing protected spans or deliberate voice choices. For long texts, work in coherent sections while tracking shared terms, facts, and references, then check the whole document for consistency, continuity, omissions, and duplicated material. If only part of the text was available or checked, state that limit; do not imply a complete review. In audit mode, report issues rather than applying these edits. Stop when the requested changes and checks are complete; repeat a pass only to resolve a concrete defect or recheck a substantive change, not to keep polishing.
 
 ## Punctuation and boundaries
