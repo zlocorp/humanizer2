@@ -46,6 +46,8 @@ In Light edit, apply clear local fixes directly. Simplify needless wording when 
 
 During the diff review, check headings, jokes, and expressive pauses in context. If both versions are supported by the source and the change would shift tone, emphasis, or interpretation, leave the source wording and put the alternative in “На выбор редактору” in Russian or “For the editor to decide” in English. A new pause in an already readable punch line counts as an editorial choice. Leave incidental variants alone, such as adding “year” or «года» to an already clear year. Apply any independent fixes at the same spot.
 
+Apply clear fixes in the questions before deciding how to word their heading. When a heading promises one question and the body gives one main question plus a follow-up that clarifies it, keep the singular heading and offer the plural heading as an editorial choice. Explain the relationship between the questions. Correct a misleading count directly when the questions are independent.
+
 After the edited text, report all distinct choices that meet this test, most useful first. Group recurring instances of the same decision and identify their locations. For each choice, quote the wording as it stands in the edited text, give one alternative, state which version you recommend, and explain the trade-off briefly. Omit the section when empty or when the user requests only the edited text.
 
 When reporting edits, list questions for the author separately. Include a question only if a specific change depends on information missing from the text, brief, and supplied context. Point to the passage, leave it as written, and complete the other edits. Omit an empty list and respect requests for the edited text alone.
