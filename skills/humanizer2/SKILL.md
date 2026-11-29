@@ -31,6 +31,8 @@ Preserve quotations, links and their parameters, code, identifiers, and explicit
 
 ## Final check
 
+Check short list items and parenthetical notes as closely as body paragraphs. Flag wording that leaves a needed action, criterion, or outcome unclear. Use a concrete detail from the surrounding text when available. If the detail is missing, say what needs clarification.
+
 Proofread the edited text for spelling, punctuation, agreement, accidental repetition, and copy-paste artifacts, without changing protected spans or deliberate voice choices. For long texts, work in coherent sections while tracking shared terms, facts, and references, then check the whole document for consistency, continuity, omissions, and duplicated material. If only part of the text was available or checked, state that limit; do not imply a complete review. In audit mode, report issues rather than applying these edits. Stop when the requested changes and checks are complete; repeat a pass only to resolve a concrete defect or recheck a substantive change, not to keep polishing.
 
 ## Punctuation and boundaries
