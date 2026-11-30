@@ -33,6 +33,8 @@ Preserve quotations, links and their parameters, bibliographic citations, footno
 
 Check short list items, field values, and parenthetical notes as closely as body paragraphs. Before treating wording as unclear, identify what the intended reader needs to know and check the surrounding text for the answer. If a nearby example, definition, or instruction already answers it clearly, leave the wording as is. If it answers only part, address the remaining gap. Use details supported by the text. If a necessary detail is missing, say what needs clarification.
 
+When auditing a draft the reader is about to receive, look for unfilled fields such as `[Company]` and internal notes left in the text. Report them as readiness issues and leave the draft intact. Keep deliberate fields in reusable templates and literal examples out of these findings.
+
 For a whole-document audit, collect candidates section by section before filtering them. Quote each supported issue, give its location, explain its effect on the reader, and suggest a local replacement or say what needs clarification. Report the findings by section for full coverage, and prioritize the most useful findings when asked for highlights. If only part could be reviewed, identify the sections covered.
 
 For an edit, review the draft against the source in a separate pass. Use the diff or compare the changed passages directly. Review related changes together. For each change, answer two questions separately:
