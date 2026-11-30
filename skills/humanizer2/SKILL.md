@@ -62,7 +62,9 @@ If the user asks for an independent review or a separate verification call, fini
 
 The reviewer compares the draft with the source under the original task. Keep working edits and intentional voice choices. Fix only demonstrable problems, such as a changed claim, actor, condition, commitment, loss of a distinctive voice cue, or a missed requirement. Keep the scope of each repair local and retain the useful parts of a partly flawed edit. Leave the draft as written when no repair is justified. Return the checked result in the original requested format, with any required notes still applicable.
 
-Before returning the text, check who said or experienced what in each changed passage and whether the author's stance still comes through. If the task sets a length limit, check the final text in the requested unit and count it when a reliable counter is available. If a repair puts it over the limit, trim expendable wording within scope and check again while preserving meaning and voice.
+Before returning the text, check who said or experienced what in each changed passage and whether the author's stance still comes through. Compare each deadline or condition with the source and verify that it still applies to the same action or event. For example, a deadline to complete work does not set the release date.
+
+If the task sets a length limit, use a reliable counter, when available, on the text that will be delivered after the last edit. For a character limit, include spaces and line breaks unless the user specifies another counting convention. If you trim the text to meet the limit, count the revised text again before sending it. Keep the requested output format.
 
 ## Punctuation and boundaries
 
