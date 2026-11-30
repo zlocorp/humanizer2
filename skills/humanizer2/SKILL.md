@@ -56,6 +56,12 @@ When reporting edits, list questions for the author separately. Include a questi
 
 Proofread the edited text for spelling, punctuation, agreement, accidental repetition, and copy-paste artifacts, without changing protected spans or deliberate voice choices. For long texts, work in coherent sections while tracking shared terms, facts, and references, then check the whole document for consistency, continuity, omissions, and duplicated material. If only part of the text was available or checked, state that limit; do not imply a complete review. In audit mode, report issues rather than applying these edits. Stop when the requested changes and checks are complete; repeat a pass only to resolve a concrete defect or recheck a substantive change, not to keep polishing.
 
+### Optional independent review for Light edit and Rewrite
+
+If the user asks for an independent review or a separate verification call, finish the draft and the usual final check first. If they ask to review an existing draft, start from that draft. Use a fresh reviewer call when the host supports it. Give the reviewer the original task, source, draft (including any requested notes), relevant editing rules, and the same voice guidance when supplied. If a separate call is unavailable, say so and provide the checked draft. The user can request the review in a later call with the same materials.
+
+The reviewer compares the draft with the source under the original task. Keep working edits and intentional voice choices. Fix only demonstrable problems, such as a changed claim, actor, condition, commitment, loss of a distinctive voice cue, or a missed requirement. Keep the scope of each repair local and retain the useful parts of a partly flawed edit. Leave the draft as written when no repair is justified. Return the checked result in the original requested format, with any required notes still applicable.
+
 ## Punctuation and boundaries
 
 Avoid em dashes (U+2014) when writing, and remove them throughout unprotected prose when editing. Rephrase the sentence or use punctuation that fits. Preserve em dashes inside quotations and other protected spans.
