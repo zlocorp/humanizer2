@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ROOT / 'skills'
-MODES = ('edit', 'review', 'rewrite', 'write')
+MODES = {'edit': 'Light edit', 'review': 'Audit', 'rewrite': 'Rewrite', 'write': 'Write'}
 
 
 def frontmatter(text):
@@ -81,11 +81,12 @@ class SkillStructureTests(unittest.TestCase):
 
     def test_explicit_modes_reference_shared_skill_and_require_invocation(self):
         shared = (SKILLS / 'humanizer2' / 'SKILL.md').resolve()
-        for mode in MODES:
+        for mode, operation in MODES.items():
             with self.subTest(mode=mode):
                 folder = SKILLS / f'humanizer2-{mode}'
                 text = (folder / 'SKILL.md').read_text(encoding='utf-8')
-                metadata, _ = frontmatter(text)
+                metadata, body = frontmatter(text)
+                self.assertEqual(re.findall(r'with the ([A-Za-z ]+) operation\b', body), [operation])
                 references = re.findall(r'`(\.\./[^`]+/SKILL\.md)`', text)
                 self.assertTrue(any((folder / ref).resolve() == shared for ref in references))
                 self.assertTrue(shared.is_file())
