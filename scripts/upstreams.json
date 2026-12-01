@@ -65,11 +65,11 @@
   },
   {
     "repo": "seyedehsanhadi/sloptrim",
-    "revision": "738fa1230cc7ea2b0510d461fc7d50e886d07319"
+    "revision": "9d9168cb5827bba1e9ffb46d6ff6a5d04fce3d80"
   },
   {
     "repo": "Raymondhou0917/speak-human-tw",
-    "revision": "36a29c9610f8df35ac4d4a5ebcf1cf8e8c80186e"
+    "revision": "2ae2653cd59779785b7d478fae08e0e4fea7b678"
   },
   {
     "repo": "Dodaios/ste80-humanizer",
@@ -102,5 +102,17 @@
   {
     "repo": "parasdoshicom/your-voice",
     "revision": "e92148bdd28ebb33ff78a017302b64075eb78caf"
+  },
+  {
+    "repo": "MicrosoftDocs/microsoft-style-guide",
+    "revision": "c6945c32294e845a84b192a094fb1b7c2c452a6a"
+  },
+  {
+    "repo": "w3c/web-annotation",
+    "revision": "74992e5d3ca3ac10b3289f6c855c876cc9b024a1"
+  },
+  {
+    "repo": "brycehamrick/editorial-skills",
+    "revision": "4043b9625b5751f5b8c65de6bf08ce6ce65ae88a"
   }
 ]

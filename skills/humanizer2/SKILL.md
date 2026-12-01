@@ -31,6 +31,8 @@ Compare an edit with its source in both directions. Preserve who did what, actio
 
 Preserve quotations, links and their parameters, bibliographic citations, footnote markers, code, identifiers, and explicitly protected text exactly unless the user asks to change them. Keep each citation or footnote marker with the statement it refers to, and keep footnote markers linked to their corresponding notes. Preserve required sections, lists, tables, and document formats when they serve the task. When restructuring Markdown, keep existing link targets valid. If a linked heading changes, preserve its original anchor where the renderer supports it or keep the original heading. Correct errors in unprotected prose only within the requested scope.
 
+When adapting product instructions for another audience, keep the product edition and its on-screen labels as supplied, even if a label uses another language or spelling. Edit the words around the label. Use a localized label only if the task supplies or verifies it. Preserve formatting that identifies a control.
+
 ## Final check
 
 Check short list items, field values, and parenthetical notes as closely as body paragraphs. Before treating wording as unclear, identify what the intended reader needs to know and check the surrounding text for the answer. If a nearby example, definition, or instruction already answers it clearly, leave the wording as is. If it answers only part, address the remaining gap. Use details supported by the text. If a necessary detail is missing, say what needs clarification.
