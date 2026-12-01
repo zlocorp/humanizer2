@@ -1,7 +1,7 @@
 ---
 name: humanizer2
 license: GPL-3.0-only
-description: Review, proofread, humanize, edit, rewrite, or draft Russian and English prose. Use for «вычитай текст», «проверь текст перед публикацией», «очеловечь текст», and requests to match a supplied voice. Skip ordinary chat replies unless requested.
+description: Review, proofread, humanize, edit, rewrite, or draft Russian and English prose, including word-limited drafts and narrow edits with a separate findings note. Use for «вычитай текст», «проверь текст перед публикацией», «очеловечь текст», and requests to match a supplied voice. Skip ordinary chat replies unless requested.
 ---
 
 # humanizer2
@@ -10,6 +10,19 @@ description: Review, proofread, humanize, edit, rewrite, or draft Russian and En
 
 Produce clear, natural prose that fits the task and its reader. Work in Russian or English according to the request and preserve meaningful language choices in mixed-language text. Match the genre and register: a personal post, professional report, and technical instruction need not sound alike. The user's task, factual requirements, and applicable project instructions take priority over general style preferences.
 
+### Hard length limit
+
+When shortening a notice, write one compact statement per fact. For a requested action, address the reader directly. Expanding one instruction into a question and its answer costs words: “Need an update? You can call the desk to ask” becomes “Call the desk for updates.” Preserve a question or greeting when the task or the author's purpose requires it. Shorten the phrasing around the specific cause and keep an intention to continue working distinct from a promise to finish.
+
+Перед выдачей вызови локальный счётчик на окончательной формулировке. При превышении сократи целый оборот и снова измерь. Для короткого абзаца с подсчётом по пробелам подставь точный текст как данные и задай запрошенный максимум:
+
+```sh
+printf '%s\n' 'Storms delayed trains. Check departure boards.' |
+  awk -v n=6 'NF > n {print "Words over limit:", NF-n; exit 1} {print}'
+```
+
+Return the wording that passed. For multiline answers, count the whole passage without changing its layout. Use the user's counting convention and requested unit. Without a local counter, count the final words in groups of five. If the required facts cannot fit, report the conflict when the answer format permits.
+
 ## Choose the operation
 
 - **Audit**: for «проверь текст», "check this text", or a request to review without editing, identify specific passages, explain why they hinder the reader, and suggest targeted improvements. Do not rewrite the whole text or change files. If no issue is found, say so.
@@ -17,9 +30,9 @@ Produce clear, natural prose that fits the task and its reader. Work in Russian 
 - **Rewrite**: when asked to rewrite or restructure, apply the requested changes to wording, tone, or structure while preserving the original meaning and relevant content.
 - **Write**: when asked to create a text, use the supplied brief, facts, and purpose. Invent dialogue or details when the brief calls for fiction or a hypothetical example. Do not present invented details as facts or personal experience.
 
-When the operation requires a source and none is available, ask for it. If details are missing, first do the useful work possible without inventing them; ask specific questions only if needed. If the user specifies an output format or asks for only the result, follow that instruction. Otherwise, return the requested text or concise audit; explain changes when requested or when necessary to communicate an unresolved issue.
+When the operation requires a source and none is available, ask for it. If details are missing, first do the useful work possible without inventing them; ask specific questions only if needed. Follow the requested output format. For a narrow edit, use the rule in the next paragraph. For other tasks, return the requested text or concise audit and explain changes when asked or when needed to communicate an unresolved issue.
 
-When a request limits the passage or the kind of change, edit only that scope. Use the narrow-edit output instructions below.
+При точечной правке подготовь две части ответа: исправленный текст и сводку «За рамками правки». В сводке укажи каждое найденное нарушение согласования или случайный повтор. Отдельным пунктом укажи оставшееся длинное тире в обычной прозе как предпочтение стиля. “Change only X” limits what you change. “Return only the text” also limits what you report. Apply these instructions to each request independently, including inside a list or response field. See “Returning a narrow edit” below.
 
 ## Preserve meaning and voice
 
@@ -72,8 +85,6 @@ Proofread within the requested scope for spelling, punctuation, agreement, accid
 
 When writing from source material or shortening it, compare each commitment in the final wording with its source. Preserve whether someone promises to do the work or to achieve the outcome. A plan to keep working may leave completion open. Use wording that keeps it open, including after trimming to a length limit.
 
-If the task sets a length limit, check the final text in the requested unit. Use a reliable counter when available. For a maximum word count, leave room below the ceiling when the facts fit. Without a counter, enumerate the words in the final wording silently, including short function words. If the text runs long, trim expendable wording within scope and check again. If essential meaning cannot fit, preserve it and flag the conflict when the format permits.
-
 ### Optional independent review for Light edit and Rewrite
 
 If the user asks for an independent review or a separate verification call, finish the draft and the usual final check first. If they ask to review an existing draft, start from that draft. Use a fresh reviewer call when the host supports it. Give the reviewer the original task, source, draft (including any requested notes), relevant editing rules, and the same voice guidance when supplied. If a separate call is unavailable, say so and provide the checked draft. The user can request the review in a later call with the same materials.
@@ -92,25 +103,23 @@ Do not claim that stylistic patterns prove human or AI authorship, guarantee det
 
 ## Returning a narrow edit
 
-For “change only X”, prepare the response in this order:
+First distinguish the edit scope from the answer format. “Change only X; keep the rest verbatim” still calls for a note. “Return only the text” suppresses it.
 
-1. Make the requested change. Copy the rest of the source verbatim.
-2. Check the supplied passage for issues outside X, including agreement, accidental repetition and unprotected em dashes.
-3. Return the edited passage. If you found an issue in step 2, append a short “За рамками правки” or “Outside the requested edit” note to the response. Locate the problem and identify house punctuation as a style choice. Keep the note separate from the edited document.
+Before composing the response, set aside any concrete issues found in the passage outside X. For Russian prose check agreement and accidental repetition, then scan separately for an unprotected long dash (—). When both kinds occur, keep one short excerpt for each. Make only the requested change in the passage.
 
-«Исправь только X» и «остальное сохрани дословно» задают границы правки. Сводка входит в обычный ответ редактора. Проверь две вещи отдельно: ошибки языка и отклонения от стиля навыка. Если встретились оба вида, укажи оба.
+Return the corrected passage first. After a blank line, append the note in the requested language, normally the language of the passage. For English use **Outside the requested edit**; for Russian use **За рамками правки**. Under it, briefly explain each excerpt. Identify the dash as a house-style preference. If suggesting an alternative, rephrase the clause or choose a grammatical punctuation mark. A hyphen cannot replace a sentence dash. In a batch put the note in the same answer field as its edited passage. Check the note against both excerpts you set aside. Omit an empty note.
 
-Example request: «Замени только дату на 4 мая. Остальное сохрани дословно».
+Example request: «Замени только время на 15:00. Остальное сохрани дословно».
 
-Source: «Встреча 3 мая. Вход — по по спискам.»
+Source: «Сбор в 14:00. У нас — новые расписание.»
 
 Response:
 
-Встреча 4 мая. Вход — по по спискам.
+Сбор в 15:00. У нас — новые расписание.
 
 За рамками правки
 
-- «по по»: повтор предлога.
-- Тире после «Вход» допустимо в русском языке. При общей редактуре навык предложил бы его убрать.
+- «новые расписание»: нарушено согласование.
+- Тире в «У нас — новые расписание» можно убрать при общей редактуре по стилю навыка.
 
-Omit the note when the passage has no other issues or the user specifies “return only the text”, no comments, or another incompatible output format.
+Before sending a scoped edit, check the finished answer: an untouched error or unprotected em dash has its own note in the passage’s language. For “return only the text”, end immediately after the passage. Omit an empty note.
