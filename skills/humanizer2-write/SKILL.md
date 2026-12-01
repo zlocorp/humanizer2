@@ -11,15 +11,14 @@ disable-model-invocation: true
 
 Read `../humanizer2/SKILL.md`, resolved from this skill's directory, and follow its shared rules with the Write operation. If the shared skill is unavailable, stop and explain that this mode requires the humanizer2 skill installed alongside it.
 
-### Writing to a hard word limit
+### Hard length limit
 
-Build up from the shortest complete draft. Start with the indispensable detail from each fact, then add just enough words for a natural sentence. “After we switched to a different supplier” can become “After switching suppliers”. Keep the specific cause. An intention to keep working must still read as ongoing work.
+Build a new short sentence around each fact. Permission to shorten includes permission to change the source syntax. When a switch caused a loss, keep **what changed and what was lost**. Keep the author's planned work, its pace and the reader's action.
 
-For a short answer, draft **two complete versions**. Make the second one substantially shorter. Before answering, use a local counter to select the shortest version that fits. For one paragraph counted by spaces, set `n` to the user's maximum and pass each draft as a safely quoted literal argument:
+Source: «Когда мы перешли на другую программу, исчезли пометки. Буду потихоньку заносить их снова. Если заметите пропуск, пожалуйста, сообщите мне».
+Compact draft: «Смена программы стёрла пометки. Буду понемногу возвращать их. О пропусках сообщите».
+The draft is 11 words. Treat «буду понемногу» as a factual commitment when the source specifies both intention and pace. Save words elsewhere first, for example in a greeting or a repeated reference to the speaker. The reader should recover the cause, loss, planned action, pace and contact. If the source names two things that were affected, preserve both. “After the move” alone would lose what actually changed.
 
-```sh
-printf '%s\n' 'Storms delayed trains. Check departure boards.' 'Storms delayed trains. Check the station boards for updates.' |
-  awk -v n=6 'NF && NF <= n && (!best || NF < best) {best=NF; text=$0} END {if (best) print text; else {print "Shorten both drafts and recount"; exit 1}}'
-```
+For a closure notice, keep what closed as well as the concrete fault. “Hall closed after roof leak. Staff inspect Monday. Check website for reopening news.” uses 13 words. Do not lose the closure or the update channel while shortening.
 
-If both exceed the limit, shorten and run the check again. Send the wording the counter selected. On hosts without a counter, number the words of the shorter version privately. Respect the requested counting convention, count the whole passage for multiline text, and count characters for a character limit. If essential facts cannot fit, explain the conflict when the answer format permits.
+Before the first answer, check the exact draft. With a local shell, resolve [check-text.awk](../humanizer2/scripts/check-text.awk) from this SKILL.md and call `awk -f "<resolved path>" N 'anchor1|anchor2|…' 'short complete draft'`. Choose literal words or stems from the candidate identifying each required fact. For the Russian example the anchors are `программ|стёрла|пометки|буду|понемногу|возвращать|сообщите`. Count the document alone, including the final wording of the request to the reader. If it exceeds N, shorten another phrase and rerun. Send the wording that passed. Check meaning separately; use the requested convention or unit when it differs. If the tool is unavailable or reports incompatible UTF-8 support, use another local counter or number the words of the compact final draft privately. If mandatory facts cannot fit, report the conflict when the answer format permits.

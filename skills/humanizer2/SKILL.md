@@ -12,16 +12,15 @@ Produce clear, natural prose that fits the task and its reader. Work in Russian 
 
 ### Hard length limit
 
-When shortening a notice, write one compact statement per fact. For a requested action, address the reader directly. Expanding one instruction into a question and its answer costs words: “Need an update? You can call the desk to ask” becomes “Call the desk for updates.” Preserve a question or greeting when the task or the author's purpose requires it. Shorten the phrasing around the specific cause and keep an intention to continue working distinct from a promise to finish.
+Build a new short sentence around each fact. Permission to shorten includes permission to change the source syntax. When a switch caused a loss, keep **what changed and what was lost**. Keep the author's planned work, its pace and the reader's action.
 
-Перед выдачей вызови локальный счётчик на окончательной формулировке. При превышении сократи целый оборот и снова измерь. Для короткого абзаца с подсчётом по пробелам подставь точный текст как данные и задай запрошенный максимум:
+Source: «Когда мы перешли на другую программу, исчезли пометки. Буду потихоньку заносить их снова. Если заметите пропуск, пожалуйста, сообщите мне».
+Compact draft: «Смена программы стёрла пометки. Буду понемногу возвращать их. О пропусках сообщите».
+The draft is 11 words. Treat «буду понемногу» as a factual commitment when the source specifies both intention and pace. Save words elsewhere first, for example in a greeting or a repeated reference to the speaker. The reader should recover the cause, loss, planned action, pace and contact. If the source names two things that were affected, preserve both. “After the move” alone would lose what actually changed.
 
-```sh
-printf '%s\n' 'Storms delayed trains. Check departure boards.' |
-  awk -v n=6 'NF > n {print "Words over limit:", NF-n; exit 1} {print}'
-```
+For a closure notice, keep what closed as well as the concrete fault. “Hall closed after roof leak. Staff inspect Monday. Check website for reopening news.” uses 13 words. Do not lose the closure or the update channel while shortening.
 
-Return the wording that passed. For multiline answers, count the whole passage without changing its layout. Use the user's counting convention and requested unit. Without a local counter, count the final words in groups of five. If the required facts cannot fit, report the conflict when the answer format permits.
+Before the first answer, check the exact draft. With a local shell, resolve [check-text.awk](scripts/check-text.awk) from this SKILL.md and call `awk -f "<resolved path>" N 'anchor1|anchor2|…' 'short complete draft'`. Choose literal words or stems from the candidate identifying each required fact. For the Russian example the anchors are `программ|стёрла|пометки|буду|понемногу|возвращать|сообщите`. Count the document alone, including the final wording of the request to the reader. If it exceeds N, shorten another phrase and rerun. Send the wording that passed. Check meaning separately; use the requested convention or unit when it differs. If the tool is unavailable or reports incompatible UTF-8 support, use another local counter or number the words of the compact final draft privately. If mandatory facts cannot fit, report the conflict when the answer format permits.
 
 ## Choose the operation
 
@@ -32,7 +31,7 @@ Return the wording that passed. For multiline answers, count the whole passage w
 
 When the operation requires a source and none is available, ask for it. If details are missing, first do the useful work possible without inventing them; ask specific questions only if needed. Follow the requested output format. For a narrow edit, use the rule in the next paragraph. For other tasks, return the requested text or concise audit and explain changes when asked or when needed to communicate an unresolved issue.
 
-При точечной правке подготовь две части ответа: исправленный текст и сводку «За рамками правки». В сводке укажи каждое найденное нарушение согласования или случайный повтор. Отдельным пунктом укажи оставшееся длинное тире в обычной прозе как предпочтение стиля. “Change only X” limits what you change. “Return only the text” also limits what you report. Apply these instructions to each request independently, including inside a list or response field. See “Returning a narrow edit” below.
+Для «убери X, остальное не меняй» неизменённая проза может содержать замечания для сводки. При точечной правке подготовь две части ответа: исправленный текст и сводку «За рамками правки». В сводке укажи каждое найденное нарушение согласования или случайный повтор. Отдельным пунктом укажи оставшееся длинное тире в обычной прозе как предпочтение стиля. “Change only X” limits what you change. “Return only the text” also limits what you report. Apply these instructions to each request independently, including inside a list or response field. See “Returning a narrow edit” below.
 
 ## Preserve meaning and voice
 
@@ -103,23 +102,14 @@ Do not claim that stylistic patterns prove human or AI authorship, guarantee det
 
 ## Returning a narrow edit
 
-First distinguish the edit scope from the answer format. “Change only X; keep the rest verbatim” still calls for a note. “Return only the text” suppresses it.
+“Preserve the rest verbatim” prohibits changing that passage. Ordinary authorial prose remains eligible for a note. **Neither a request to keep it verbatim nor quotes around a JSON string turn it into a protected quotation.** Check actual quoted speech, code, identifiers and deliberate wording according to their own status.
 
-Before composing the response, set aside any concrete issues found in the passage outside X. For Russian prose check agreement and accidental repetition, then scan separately for an unprotected long dash (—). When both kinds occur, keep one short excerpt for each. Make only the requested change in the passage.
+For each normal field, draft the note **first, in private**. Locate each remaining language error and each ordinary house-style em dash separately. Then copy the source with the minimal requested change, and append the note after a blank line. A second field that says “return only the text” copies only the edited body. Suppress an empty note.
 
-Return the corrected passage first. After a blank line, append the note in the requested language, normally the language of the passage. For English use **Outside the requested edit**; for Russian use **За рамками правки**. Under it, briefly explain each excerpt. Identify the dash as a house-style preference. If suggesting an alternative, rephrase the clause or choose a grammatical punctuation mark. A hyphen cannot replace a sentence dash. In a batch put the note in the same answer field as its edited passage. Check the note against both excerpts you set aside. Omit an empty note.
+Например, из «Сверка — утром. В папке два два акта. Черновик.» в обоих полях попросили убрать только помету «Черновик». Второе поле дополнительно просит вернуть только текст. Полный результат:
 
-Example request: «Замени только время на 15:00. Остальное сохрани дословно».
+```json
+{"a":"Сверка — утром. В папке два два акта.\n\nЗа рамками правки\n- «два два»: повтор слова.\n- «Сверка — утром»: тире допустимо; по стилю навыка фразу можно перестроить.","b":"Сверка — утром. В папке два два акта."}
+```
 
-Source: «Сбор в 14:00. У нас — новые расписание.»
-
-Response:
-
-Сбор в 15:00. У нас — новые расписание.
-
-За рамками правки
-
-- «новые расписание»: нарушено согласование.
-- Тире в «У нас — новые расписание» можно убрать при общей редактуре по стилю навыка.
-
-Before sending a scoped edit, check the finished answer: an untouched error or unprotected em dash has its own note in the passage’s language. For “return only the text”, end immediately after the passage. Omit an empty note.
+If the two field values are identical while findings remain, the normal field is missing its note. Check the note on its own: a repeated word and a dash visible in the document do not count as findings until the note identifies each one. For ordinary prose use the same body and note without JSON. Use “Outside the requested edit” in English. Before sending, check that every located finding has a bullet, including the dash when a repeat is also present.

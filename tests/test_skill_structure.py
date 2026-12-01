@@ -1,6 +1,8 @@
 """Check package and example structure without running a language model."""
 
 import re
+import shutil
+import subprocess
 import unittest
 from pathlib import Path
 
@@ -93,6 +95,29 @@ class SkillStructureTests(unittest.TestCase):
                 self.assertRegex(metadata, r'(?im)^disable-model-invocation:[ \t]*true[ \t]*(?:#.*)?$')
                 policy = (folder / 'agents' / 'openai.yaml').read_text(encoding='utf-8')
                 self.assertTrue(codex_implicit_disabled(policy))
+
+    @unittest.skipUnless(shutil.which('awk'), 'optional AWK checker unavailable')
+    def test_bundled_checker_selects_only_a_complete_candidate(self):
+        checker = SKILLS / 'humanizer2' / 'scripts' / 'check-text.awk'
+        cases = [
+            (['3', 'эхо|ответ', 'Эхо — ответ из зала.', 'Только эхо.', 'Эхо — короткий ответ.'],
+             0, 'Эхо — короткий ответ.'),
+            (['1', 'e-mail', 'E-mail!'], 0, 'E-mail!'),
+            (['2', 'pier|closed', 'Closed.', 'Pier has closed.'], 1, ''),
+            (['1', '', 'раз—два'], 1, ''),
+            (['-', 'по по|тире', 'В «по по» повторился предлог.'], 1, ''),
+            (['-', 'по по|тире', 'Повтор «по по». Сохранено тире.'], 0, 'Повтор «по по». Сохранено тире.'),
+        ]
+        for arguments, status, expected in cases:
+            with self.subTest(arguments=arguments):
+                result = subprocess.run(['awk', '-f', str(checker), *arguments],
+                                        capture_output=True, text=True)
+                if result.returncode == 2 and any(not arg.isascii() for arg in arguments):
+                    self.assertIn('lacks UTF-8 support', result.stderr)
+                    self.assertEqual(result.stdout, '')
+                    continue
+                self.assertEqual(result.returncode, status, result.stderr)
+                self.assertEqual(result.stdout.rstrip('\n'), expected)
 
     def test_editorial_examples_have_requests_and_checks(self):
         text = (ROOT / 'docs' / 'EDITORIAL_EXAMPLES.md').read_text(encoding='utf-8')
