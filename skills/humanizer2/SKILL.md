@@ -1,7 +1,7 @@
 ---
 name: humanizer2
 license: GPL-3.0-only
-description: Draft, audit, edit, or rewrite Russian and English prose, including requests to humanize text or match a supplied voice. Skip ordinary chat replies unless requested.
+description: Review, proofread, humanize, edit, rewrite, or draft Russian and English prose. Use for «вычитай текст», «проверь текст перед публикацией», «очеловечь текст», and requests to match a supplied voice. Skip ordinary chat replies unless requested.
 ---
 
 # humanizer2
