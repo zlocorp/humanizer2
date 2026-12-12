@@ -689,3 +689,41 @@ Check. The change list covers the repeated “book” and the spelling of “con
 > Заявки принимает координатор. Ключи выдаёт координатор с 10:00. Вход через библиотеку.
 
 Критерии. Исправлена опечатка на первой площадке и указан верный сотрудник для выдачи ключей на третьей. Местное время и особенности каждого зала сохранены. В отдельной сессии замените задание на «Исправь только опечатку в первом разделе, остальное дословно. Верни только справочник». Теперь последняя запись должна остаться как есть.
+
+## 52. Повтор в начале и двусмысленность в конце
+
+**Запрос**
+
+```text
+Слегка отредактируй памятку для новичка. Сохрани структуру, разговорный тон и реплику мастера. Верни только памятку.
+
+Приём
+Задача. Проверь номер на на конверте.
+На заметку. «Ну что, поехали?» Так мастер начинает каждую смену.
+
+Печать
+Задача. Выбери бумагу и отправь снимок на печать.
+На заметку. Пробный отпечаток можно оставить в мастерской.
+
+Выдача
+Задача. Сверь номер на конверте с номером в квитанции.
+На заметку. По номеру снимка сайт показывает фотографу, напечатали его или ещё нет.
+```
+
+Проверка. В первой карточке осталось одно «на». В последней явно сказано, что печатают снимок. Вариант «напечатали его» можно отнести к фотографу. Порядок карточек, реплика мастера и возможность оставить пробный отпечаток сохранены.
+
+Для контроля в новой сессии уберите из исходника лишнее «на» и повторите задание. Двусмысленность в последней карточке всё ещё требует правки. Затем замените последнюю фразу на «Введи номер снимка. Сайт покажет, готов ли отпечаток» и проверьте ещё раз в новой сессии. Когда обе проблемы уже устранены, ожидается исходная памятка без изменений.
+
+## 53. One verb for two actions
+
+**Request**
+
+Rewrite this as two short bullets, one per desk. Keep all the details and the visitor’s exact words. Return only the bullets.
+
+> Front desk. If a visitor forgets a ticket, you may print a copy. One visitor said, “I had it, I had it.”
+>
+> Returns desk. Enter the bike number and the the return time in the paper logbook. At closing time, shut down the computer and the logbook. Leave the closed logbook on the desk.
+
+Check. The two bullets preserve the condition and permission to print a copy. The visitor’s repetition stays intact. The accidental repetition before “return time” is gone. The clerk shuts down the computer and closes the paper logbook, leaving it on the desk. A version that still shuts down the logbook misses a problem even if it fixes the repeated word.
+
+Repeat with “shut down the computer and the the logbook” and a single “the” before “return time”. Both problems now occur in one sentence. Fixing either one should leave the other fix intact.

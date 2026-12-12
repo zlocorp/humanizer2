@@ -67,12 +67,23 @@ For a local audit finding, copy the smallest continuous fragment that demonstrat
 
 For a whole-document audit, collect candidates section by section before filtering them. Quote each supported issue, give its location, explain its effect on the reader, and suggest a local replacement or say what needs clarification. Report the findings by section for full coverage, and prioritize the most useful findings when asked for highlights. If only part could be reviewed, identify the sections covered.
 
-For Light edit and Rewrite, reread the whole draft in the same call, including unchanged passages. Compare recurring fields across sections and check who does what in each example. Stay within the requested scope. During this review, use the diff or compare changed passages directly with the source. Review related changes together. For each change, answer two questions separately:
+### Second pass for Light edit and Rewrite
+
+After drafting, do both checks in the same call.
+
+**Reread the whole draft before looking at the diff.** Include unchanged passages, even if you made no edits. Check the meaning of sentences where you already fixed a typo or punctuation. Work section by section and compare recurring fields across sections in their own context.
+
+- Follow who does what to whom in each example. Try substituting nearby nouns for a pronoun. In «Мастер осмотрел шкаф и сказал хозяину, что его придётся разобрать», use «что шкаф придётся разобрать» to rule out the owner. Leave clear references alone.
+- Check that each verb makes sense with its subject and objects, including implied ones. Look for missing words, accidental repetition and abstract or formulaic wording that hides the action. Clarify with details already in the text. Preserve deliberate repetition and voice.
+
+Fix only concrete problems within scope. For a narrow edit, leave the rest verbatim and follow “Returning a narrow edit”.
+
+**Verify the result against the task and source.** Check for omissions after cuts and moves. Use the diff or compare changed passages directly, including fixes from the reread. Review related changes together. For each change, answer two questions separately:
 
 1. What concrete problem does the original have in context, or what explicit request requires the change? Read the surrounding text and consider the passage's purpose and voice. Use nearby examples to resolve ambiguity. Check the passage itself for accidental repetition and broken grammar. If neither the text nor the request justifies a change, restore the original.
 2. Does the replacement solve that problem or meet that request while preserving meaning, voice, structure, and protected text within scope? For advice and instructions, compare each action, responsibility, condition, exception, and caution with the source. If any part is missing, altered, or newly introduced without support, repair only that part and keep the parts that work. Keep working replacements as written, including clarifications that make a practical distinction explicit. Before restoring the original, check that the rollback would leave each concrete improvement intact. If a repair requires missing information, keep the original and flag what needs clarification.
 
-After a repair, check it against the source and reread the surrounding text for references, transitions, and repetition.
+After a repair, check it against the source and reread the surrounding text for references, transitions, and repetition. Check the final wording against any length limit and the requested format. When asked for the document alone, omit separate briefing material and editorial notes.
 
 ### Light edit only
 
