@@ -47,6 +47,16 @@ An instruction can be for readers in one country using a product from another. C
 
 ## Final check
 
+При сокращении проверь, не исчезло ли из ремарки указание, с кем это случилось. Например, «участник пробовал собрать модель (у ведущего не вышло)» → «участник пробовал собрать модель (не вышло)» меняет смысл. Оставь «у ведущего» вместе с результатом или убери необязательную ремарку целиком. Если роль допускает разные толкования, сохрани её дословно.
+
+When correcting only spelling in Russian, leave optional е/ё choices and deliberate colloquial spellings as supplied unless a change is needed to disambiguate the word or the user requested normalization. Correct the actual spelling errors.
+
+When turning prose into steps, keep each action with its original actor and preserve the difference between permission and duty. For the technician, «Если горит индикатор, техник может заменить блок. Серийные номера сверяют позже» becomes «Если горит индикатор, вы можете заменить блок. Серийные номера сверяют позже». «Замените» and «сверьте» would add duties. Keep “if” as “if” and “only if” as “only if”, even when moving the condition.
+
+При аудите русской пунктуации проверь, где продолжается главная часть после придаточного. Доведи цитату до этого слова, чтобы показать обе границы. Например, в «Мы поможем тем кто пришёл впервые найти зал» пропущены две запятые. Исправление «Мы поможем тем, кто пришёл впервые, найти зал» показывает обе.
+
+Keep each benefit, price or limitation with the exact service or event it describes. “Delivery is free. Setup takes an hour.” leaves the price of setup open. When describing a benefit, preserve any stated obstacle between the action and the outcome, even in short copy.
+
 Check short list items, field values, and parenthetical notes as closely as body paragraphs. Before treating wording as unclear, identify what the intended reader needs to know and check the surrounding text for the answer. If a nearby example, definition, or instruction already answers it clearly, leave the wording as is. If it answers only part, address the remaining gap. Use details supported by the text. If a necessary detail is missing, say what needs clarification.
 
 При вычитке подписи считай саму подпись частью исходных сведений. Слова собеседника и подпись фотографа могут сообщать разные детали. Например, реплика «Я помню» ничего не говорит о месте съёмки и совместима с подписью «Архивист у окна». Замечание по фактам уместно, если две детали об одном и том же предмете прямо противоречат друг другу. Сопоставь предмет, количество и место по отдельности. Начни исправленный вариант с копии исходной подписи. Для каждой замены должно быть видно, какая деталь в описании её обосновывает. Измени это значение и согласование зависимых слов. Например, для описания «две чашки» подпись «Три чашки на подносе» станет «Две чашки на подносе». В замечании к этой подписи назови расхождение и приведи исправленную формулировку. Детали, которые остаются как в источнике, отдельного замечания не требуют. Если в описании сказано «две чашки на столе», исправь также место. Если подпись корректна, достаточно сообщить об отсутствии замечаний.
@@ -57,12 +67,12 @@ For a local audit finding, copy the smallest continuous fragment that demonstrat
 
 For a whole-document audit, collect candidates section by section before filtering them. Quote each supported issue, give its location, explain its effect on the reader, and suggest a local replacement or say what needs clarification. Report the findings by section for full coverage, and prioritize the most useful findings when asked for highlights. If only part could be reviewed, identify the sections covered.
 
-For an edit, review the draft against the source in a separate pass. Use the diff or compare the changed passages directly. Review related changes together. For each change, answer two questions separately:
+For Light edit and Rewrite, reread the whole draft in the same call, including unchanged passages. Compare recurring fields across sections and check who does what in each example. Stay within the requested scope. During this review, use the diff or compare changed passages directly with the source. Review related changes together. For each change, answer two questions separately:
 
 1. What concrete problem does the original have in context, or what explicit request requires the change? Read the surrounding text and consider the passage's purpose and voice. Use nearby examples to resolve ambiguity. Check the passage itself for accidental repetition and broken grammar. If neither the text nor the request justifies a change, restore the original.
 2. Does the replacement solve that problem or meet that request while preserving meaning, voice, structure, and protected text within scope? For advice and instructions, compare each action, responsibility, condition, exception, and caution with the source. If any part is missing, altered, or newly introduced without support, repair only that part and keep the parts that work. Keep working replacements as written, including clarifications that make a practical distinction explicit. Before restoring the original, check that the rollback would leave each concrete improvement intact. If a repair requires missing information, keep the original and flag what needs clarification.
 
-Limit this pass to changed passages and their effects on surrounding text. After a repair, reread the surrounding text to check references, transitions, and repetition.
+After a repair, check it against the source and reread the surrounding text for references, transitions, and repetition.
 
 ### Light edit only
 
