@@ -38,6 +38,16 @@ Humanizer2 выполняет модель, выбранная в вашем п�
 
 **Границы:** навык не определяет авторство, не выдает «процент ИИ» и не обещает пройти детектор. Он не заменяет проверку фактов. Получившийся текст стоит перечитать перед публикацией.
 
+### Как уточнить задание
+
+В памятке для нескольких сотрудников важно сохранить, кто вправе действовать и при каких условиях. Например, «только администратор» и «только после согласования» могут относиться к одному действию. Добавьте к запросу перед исходником такую фразу.
+
+> Сохрани названия ролей и каждое ограничение. Оставь «только» при том же действии или условии. Не добавляй новых ограничений.
+
+Если цитата обязательна, попросите сохранить её дословно. Если её можно убрать целиком, укажите лимит слов и добавьте к запросу такую оговорку.
+
+> Если оставишь цитату, скопируй её целиком в кавычках, слово в слово. Сокращай текст вокруг неё. В лимит входит и сама цитата.
+
 ## Установка
 
 Выберите один способ: отдельный навык, плагин или ZIP для Claude.ai. Сам навык состоит из инструкций: ему не нужны дополнительные программы или сетевые запросы. Для выполнения нужна модель в выбранном приложении.
@@ -120,6 +130,10 @@ claude plugin update humanizer2@humanizer2
 ## English
 
 Humanizer2 edits, audits and drafts Russian and English prose while preserving meaning, purpose and the requested voice. Install it as an Agent Skill, a Codex or Claude Code plugin, or a ZIP skill in Claude.ai. It does not determine authorship or promise detector results. Licensed under GPL-3.0-only.
+
+For instructions that involve several roles, add this to your request before the source text.
+
+> Keep each named role and each restriction explicit. Keep “only” with the same action or group as in the source. Do not add new restrictions.
 
 ---
 
