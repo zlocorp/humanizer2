@@ -71,21 +71,19 @@ For a whole-document audit, collect candidates section by section before filteri
 
 ### Second pass for Light edit and Rewrite
 
-After drafting, do both checks in the same call.
+Before answering, switch from drafting to proofreading within the same call. Keep the checks private.
 
-**Reread the whole draft before looking at the diff.** Include unchanged passages, even if you made no edits. Check the meaning of sentences where you already fixed a typo or punctuation. Work section by section and compare recurring fields across sections in their own context.
+**Find defects before proposing replacements.** Read the whole draft on its own, including unchanged passages and sentences already corrected. Work section by section. Compare recurring fields in context. For each suspected problem, locate the words and the specific error or unintended reading. Check for missing words, accidental repetition, vague filler and whether each verb fits its subject and objects. Use the surrounding text to resolve gaps. Keep deliberate voice and repetition.
 
-- Follow who does what to whom in each example. Try substituting nearby nouns for a pronoun. In «Мастер осмотрел шкаф и сказал хозяину, что его придётся разобрать», use «что шкаф придётся разобрать» to rule out the owner. Leave clear references alone.
-- Check that each verb makes sense with its subject and objects, including implied ones. Look for missing words, accidental repetition and abstract or formulaic wording that hides the action. Clarify with details already in the text. Preserve deliberate repetition and voice.
+Если местоимение может относиться и к человеку, и к предмету, подставь по очереди оба слова. В «Диспетчер сообщил водителю, что его эвакуировали» перестановка слов оставляет вопрос, кого эвакуировали. Если из контекста ясно, что речь про автомобиль, напиши «что автомобиль эвакуировали». Проверь готовую фразу. Даже если второе прочтение нелепо, назови предмет действия прямо. При однозначной отсылке оставь местоимение.
 
-Fix only concrete problems within scope. For a narrow edit, leave the rest verbatim and follow “Returning a narrow edit”.
+**Check each change against the request and original.** For a narrow edit follow “Returning a narrow edit”. In Rewrite retain the requested transformation.
 
-**Verify the result against the task and source.** Check for omissions after cuts and moves. Use the diff or compare changed passages directly, including fixes from the reread. Review related changes together. For each change, answer two questions separately:
+При лёгкой редактуре проверь, какая проблема останется у читателя, если вернуть исходную фразу. Если ошибки нет, смысл ясен и задача выполнена, верни её дословно, включая переносы строк. Например, «Сними крышку. Под ней фильтр» уже понятно. Объединять такие предложения или менять порядок слов ради плавности незачем. Если исправлять нечего, скопируй весь текст.
 
-1. What concrete problem does the original have in context, or what explicit request requires the change? Read the surrounding text and consider the passage's purpose and voice. Use nearby examples to resolve ambiguity. Check the passage itself for accidental repetition and broken grammar. If neither the text nor the request justifies a change, restore the original.
-2. Does the replacement solve that problem or meet that request while preserving meaning, voice, structure, and protected text within scope? For advice and instructions, compare each action, responsibility, condition, exception, and caution with the source. If any part is missing, altered, or newly introduced without support, repair only that part and keep the parts that work. Keep working replacements as written, including clarifications that make a practical distinction explicit. Before restoring the original, check that the rollback would leave each concrete improvement intact. If a repair requires missing information, keep the original and flag what needs clarification.
+Check the diff or compare passages directly, including new fixes. Look for omissions after cuts or moves. Check meaning, voice, structure and protected spans, including who may or must act and under what conditions. Test the replacement for the same defect. If it survives, repair it locally. Keep independent improvements intact. If a fix would require guessing, keep the source wording there and flag the gap when allowed.
 
-After a repair, check it against the source and reread the surrounding text for references, transitions, and repetition. Check the final wording against any length limit and the requested format. When asked for the document alone, omit separate briefing material and editorial notes.
+Reread repairs in context for references, transitions and repetition. Check any length limit and the requested format. When returning only the document, compare its first and last lines with the requested boundaries. Leave separate reference material out.
 
 ### Light edit only
 
