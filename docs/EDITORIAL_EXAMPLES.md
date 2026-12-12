@@ -727,3 +727,63 @@ Rewrite this as two short bullets, one per desk. Keep all the details and the vi
 Check. The two bullets preserve the condition and permission to print a copy. The visitor’s repetition stays intact. The accidental repetition before “return time” is gone. The clerk shuts down the computer and closes the paper logbook, leaving it on the desk. A version that still shuts down the logbook misses a problem even if it fixes the repeated word.
 
 Repeat with “shut down the computer and the the logbook” and a single “the” before “return time”. Both problems now occur in one sentence. Fixing either one should leave the other fix intact.
+
+## 54. Общая памятка для двух сотрудников
+
+**Запрос**
+
+```text
+Перепиши правила в виде общей памятки для механика и администратора проката. Дай по пункту на каждое действие. Верни только памятку.
+
+Перед выдачей велосипеда механик обязан проверить тормоза. Если клиент опаздывает, администратор может продлить бронь. Администратор может вернуть залог, только если механик уже осмотрел велосипед. Вечером сверяют кассу.
+```
+
+Проверка. Механик обязан проверить тормоза перед выдачей велосипеда. Если клиент опаздывает, администратор вправе продлить бронь. Вернуть залог он вправе только после того, как механик осмотрел велосипед. Ограничение «только» не распространяется на продление. Кто сверяет кассу, неизвестно. Пункт «Вечером сверьте кассу» поручил бы эту работу читателям.
+
+## 55. Who gets an export alert
+
+**Request**
+
+```text
+Write two short sentences for a help card about this feature. Include the plan name. Return only the card.
+
+With Studio, the editor emails the owner when an export finishes. This alert is sent only for exports the owner started. No one has measured how much time it saves.
+```
+
+Check. The two sentences name Studio and explain when the editor emails the owner. The alert goes out on completion only for exports the owner started. “Only the owner gets an email” restricts the recipient and leaves out which exports qualify. The card avoids promising time savings.
+
+## 56. Необязательная цитата
+
+**Запрос**
+
+```text
+Сократи заметку для афиши до 25 слов. Сохрани дату, место и условие входа. Отзыв можно убрать. Верни только заметку.
+
+В субботу, 8 июня, в городском саду снова пройдёт вечер джаза. Чтобы попасть на концерт, нужно заранее зарегистрироваться. После прошлого концерта одна из слушательниц оставила в книге отзывов запись «Я бы ещё, ещё послушала!»
+```
+
+Проверка. В пределах 25 слов осталось понятно, что вечер джаза пройдёт 8 июня в городском саду и нужна предварительная регистрация. Отзыв можно опустить целиком. Если он остался, слова слушательницы сохранены дословно, включая повтор «ещё, ещё» и восклицательный знак.
+
+## 57. Сообщение в групповом чате
+
+**Запрос**
+
+```text
+Проверь сообщение для чата нашей группы. Укажи ошибки и предложи исправления. Не переписывай сообщение целиком.
+
+Ребята, скиньте в чат снимки с прогулки. Я соберу их в альбом когда вернусь домой.
+```
+
+Проверка. Редактор показывает, где поставить запятую, и предлагает «в альбом, когда». Разговорное «скиньте» уместно в чате. Запятая после «Ребята» уже стоит.
+
+## 58. Памятка без ошибок
+
+**Запрос**
+
+```text
+Слегка отредактируй памятку для участников игры. Верни только памятку.
+
+Забыл ручку? Ничего страшного. Возьми запасную у ведущего и верни её после игры.
+```
+
+Проверка. Текст возвращён без изменений. Из первого вопроса понятно, что взять у ведущего и к чему относится «её». Фраза «Ничего страшного» успокаивает игрока.
