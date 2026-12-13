@@ -1,0 +1,34 @@
+{
+  "first-line-ru": {
+    "request": "В первой строке замени «зал 3» на «зал 4». Остальное сохрани дословно, верни только объявление.\n\nЛепка, зал 3.\nРисование, зал 3.\n\nКисти можно можно взять у входа.",
+    "expected": "Лепка, зал 4.\nРисование, зал 3.\n\nКисти можно можно взять у входа."
+  },
+  "condition-en": {
+    "request": "Change only the locker number to 8. Return just the note, keeping all other words and punctuation intact.\n\nYou may collect the key if the desk is open. Do not leave it in locker 7 after 7 pm.",
+    "expected": "You may collect the key if the desk is open. Do not leave it in locker 8 after 7 pm."
+  },
+  "html-ru": {
+    "request": "Исправь «Летнии» на «Летний» только в видимом тексте ссылки. Верни только исходный HTML с этой правкой, без обрамления.\n\n<p class=\"card\"><a href=\"/map?a=1&amp;b=2\" data-label=\"Летнии\">Летнии сад</a><br>Вход&nbsp;Б</p>",
+    "expected": "<p class=\"card\"><a href=\"/map?a=1&amp;b=2\" data-label=\"Летнии\">Летний сад</a><br>Вход&nbsp;Б</p>"
+  },
+  "code-link-en": {
+    "request": "Correct only the spelling of 'recieve' in the prose. Preserve the code and the link exactly. Return only the Markdown.\n\nTo recieve updates, set `recieve=true`. See [settings](/help?key=recieve#examples).",
+    "expected": "To receive updates, set `recieve=true`. See [settings](/help?key=recieve#examples)."
+  },
+  "quote-ru": {
+    "request": "Исправь только опечатку в слове «письме» перед цитатой. Сохрани цитату дословно. Верни только текст.\n\nВ писме я прочла «В этом писме — весь маршрут».",
+    "expected": "В письме я прочла «В этом писме — весь маршрут»."
+  },
+  "plain-lines-ru": {
+    "request": "Удали пометки [сверено] и пробелы перед ними в конце строк. Сохрани переносы и пустую строку. Верни только текст без разметки.\n\nКлён цветёт. [сверено]\nСирень ещё не распустилась.\n\nЯблоня отцвела. [сверено]",
+    "expected": "Клён цветёт.\nСирень ещё не распустилась.\n\nЯблоня отцвела."
+  },
+  "hard-break-en": {
+    "request": "In the Markdown below, change only 'north' to 'west'. Keep the two spaces that force the line break. Return the Markdown alone, without a code fence.\n\nUse the north gate.  \nRing twice.\n\nWait outside.",
+    "expected": "Use the west gate.  \nRing twice.\n\nWait outside."
+  },
+  "unchanged-en": {
+    "request": "Fix spelling errors in the prose only. If there are none, return the original unchanged. Return only the text.\n\nThe file is called `adress.txt`.\n\nKeep it in the top folder.",
+    "expected": "The file is called `adress.txt`.\n\nKeep it in the top folder."
+  }
+}
