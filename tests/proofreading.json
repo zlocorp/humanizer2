@@ -1,0 +1,26 @@
+{
+  "list-opening-ru": {
+    "request": "Исправь только опечатки в списке. Сохрани всё остальное дословно, включая разметку и переносы. Верни только список.\n\n- Прроверь кассу\n- Закажи билеты для группы\n- Встреть гостей у <b>галереи</b>",
+    "expected": "- Проверь кассу\n- Закажи билеты для группы\n- Встреть гостей у <b>галереи</b>"
+  },
+  "voice-and-space-ru": {
+    "request": "В тексте замени только случайный повтор слова и убери пробелы в конце строк. Повтор в реплике намеренный. Остальное сохрани дословно. Верни только текст.\n\n«Ну-ну, ещё чего!»  \nУж я-то помню, где где лежит <i>ключ</i>.  \nПоищи в прихожей.",
+    "expected": "«Ну-ну, ещё чего!»\nУж я-то помню, где лежит <i>ключ</i>.\nПоищи в прихожей."
+  },
+  "paragraph-en": {
+    "request": "Correct spelling only. Keep the quote, paragraph break and all other wording verbatim. Return only the text.\n\nThe ferry left at dusk.\n\nCommutters filled the upper deck. “Slow, slow,” she said.",
+    "expected": "The ferry left at dusk.\n\nCommuters filled the upper deck. “Slow, slow,” she said."
+  },
+  "verbatim-ru": {
+    "request": "Найди единственную опечатку в слове. Покажи только ошибочное и исправленное слово в формате «исходник» → «правка». Сохрани все символы исходного слова.\n\nУ крыльца выросла рябина. На ветке сидит ворoбей.",
+    "expected": "«ворoбей» → «воробей»"
+  },
+  "verbatim-en": {
+    "request": "Find the accidental repeated word. Return just the two copies including their exact spacing, followed by the correction. Use the format “source” → “replacement”.\n\nThe crew brought the  the rope ashore.",
+    "expected": "“the  the” → “the”"
+  },
+  "final-html-ru": {
+    "request": "Уложи объявление в пять видимых слов, убрав только приветствие. Остальное оставь дословно. Верни только HTML.\n\nВсем привет! <b>Вход</b> открыт только по субботам.",
+    "expected": "<b>Вход</b> открыт только по субботам."
+  }
+}

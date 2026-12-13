@@ -20,12 +20,12 @@ The draft is 11 words. Treat «буду понемногу» as a factual commit
 
 For a closure notice, keep what closed as well as the concrete fault. “Hall closed after roof leak. Staff inspect Monday. Check website for reopening news.” uses 13 words. Do not lose the closure or the update channel while shortening.
 
-Before answering, check the exact final document, including the request to the reader. Follow the user's counting convention. With a local shell, resolve these paths from this SKILL.md.
+Follow the user's counting convention. Count the complete final document, including any request to the reader. With local tools, resolve paths from this SKILL.md and pass the draft as data.
 
-- For plain text, including literal code, use [check-text.awk](scripts/check-text.awk) with `awk -f "<resolved path>" N 'anchor1|anchor2' 'short complete draft'`.
-- For HTML or Telegram HTML, pass the unmodified UTF-8 draft to [check-text.py](scripts/check-text.py) on stdin with `python3 "<resolved path>" --html N 'anchor1|anchor2' < draft.html`. Count the words readers see, including text inside formatting and spoiler tags. Exclude tags and attributes. Keep the original markup in the answer.
+- With Python 3, send the UTF-8 draft to [check-text.py](scripts/check-text.py) on stdin with `python3 "<resolved path>" --plain N 'anchor1|anchor2' < draft.txt`. Use `--plain` for literal code too. For HTML or Telegram HTML use `--html` to count visible words, including spoilers, while keeping the markup.
+- For short plain text without Python, use [check-text.awk](scripts/check-text.awk) with `awk -f "<resolved path>" N 'anchor1|anchor2' 'short complete draft'`.
 
-Choose literal words or stems for the required facts, for example `программ|стёрла|пометки|буду|понемногу|возвращать|сообщите`. Check meaning separately. If the draft exceeds N, shorten another phrase and rerun. Send the wording that passed. If the tool is unavailable or incompatible with the text, use another local counter or number the words privately. If mandatory facts cannot fit, report the conflict when the answer format permits.
+Use literal anchors for required facts or `''` for length alone. If over N, cut optional wording. Check each required fact, condition and qualification against the source after cutting. Any change, including a restored fact or a final polish, invalidates the count. Run the counter again and return its accepted text unchanged. If the tool is unavailable or incompatible, use another local counter or number the final words privately. If mandatory facts cannot fit, report the conflict when the answer format permits.
 
 ## Choose the operation
 
@@ -73,6 +73,8 @@ When auditing a draft the reader is about to receive, look for unfilled fields s
 For a local audit finding, copy the smallest continuous fragment that demonstrates it. For a disputed boundary, include the word on either side and every intervening mark as printed. Compare this evidence with the proposed correction and drop a finding if the source already contains that correction. Before returning the audit, compare every suggested correction with its source for meaning as well as wording. Keep each quantity attached to what was counted: repeated events may involve the same person. Discard any replacement that edits the inside of a protected quotation, including punctuation and spacing. For a suspected transcription error, identify the passage and ask for a source check. For a hyphen standing in for an omitted verb in ordinary prose, name the verb to insert in place of the hyphen. Check proposed wording against the punctuation rules below.
 
 For a whole-document audit, collect candidates section by section before filtering them. Quote each supported issue, give its location, explain its effect on the reader, and suggest a local replacement or say what needs clarification. Report the findings by section for full coverage, and prioritize the most useful findings when asked for highlights. If only part could be reviewed, identify the sections covered.
+
+When an answer quotes an error, even one word, run [check-quotes.py](scripts/check-quotes.py) before sending it if local Python 3 is available. Use `python3 scripts/check-quotes.py` from this skill's directory with UTF-8 JSON on stdin, e.g. `{"source":"Go go now.","quotes":["Go go"]}`. Check every original span in the final answer, excluding display quotes and proposed corrections. Without tools, compare character by character. Preserve typos, spacing and lookalike letters. On mismatch, recopy the exact span and recheck. Omit unsupported claims.
 
 ### Second pass for Light edit and Rewrite
 

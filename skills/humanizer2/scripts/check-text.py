@@ -1,4 +1,4 @@
-"""Check visible words and fragments in one UTF-8 HTML draft from stdin."""
+"""Check one final UTF-8 plain text or HTML draft and return its original bytes."""
 # Copyright (c) 2026 zlocorp. SPDX-License-Identifier: GPL-3.0-only
 
 import re
@@ -70,22 +70,26 @@ class VisibleText(HTMLParser):
 
 
 def main():
-    if len(sys.argv) != 4 or sys.argv[1] != '--html' or not re.fullmatch(r'-|[0-9]+', sys.argv[2]):
-        print("Usage: python3 check-text.py --html LIMIT|- 'anchor1|anchor2' < draft.html",
+    if (len(sys.argv) != 4 or sys.argv[1] not in ('--plain', '--html')
+            or not re.fullmatch(r'-|[0-9]+', sys.argv[2])):
+        print("Usage: python3 check-text.py --plain|--html LIMIT|- 'anchor1|anchor2' < draft",
               file=sys.stderr)
         return 2
 
-    limit, anchors = sys.argv[2:]
+    mode, limit, anchors = sys.argv[1:]
     source = sys.stdin.buffer.read()
-    parser = VisibleText()
     try:
-        parser.feed(source.decode('utf-8-sig'))
-        parser.close()
+        text = source.decode('utf-8-sig')
+        if mode == '--html':
+            parser = VisibleText()
+            parser.feed(text)
+            parser.close()
+            text = ''.join(parser.parts)
     except (ValueError, AssertionError):
-        print('Cannot read the draft as UTF-8 HTML.', file=sys.stderr)
+        print('Cannot read the draft in the requested UTF-8 format.', file=sys.stderr)
         return 2
 
-    text = normalize(''.join(parser.parts))
+    text = normalize(text)
     if not text:
         print('No visible text to check.', file=sys.stderr)
         return 1

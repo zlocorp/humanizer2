@@ -12,9 +12,12 @@ SCRIPTS = Path(__file__).resolve().parents[1] / 'skills' / 'humanizer2' / 'scrip
 
 class VisibleTextTests(unittest.TestCase):
     def check_html(self, draft, limit, anchors='', status=0):
+        self.check_draft('--html', draft, limit, anchors, status)
+
+    def check_draft(self, mode, draft, limit, anchors='', status=0):
         source = draft.encode('utf-8') if isinstance(draft, str) else draft
         result = subprocess.run(
-            [sys.executable, str(SCRIPTS / 'check-text.py'), '--html', str(limit), anchors],
+            [sys.executable, str(SCRIPTS / 'check-text.py'), mode, str(limit), anchors],
             input=source, capture_output=True,
         )
         self.assertEqual(result.returncode, status, result.stderr)
@@ -23,6 +26,25 @@ class VisibleTextTests(unittest.TestCase):
             self.assertTrue(result.stderr)
             if source:
                 self.assertNotIn(source, result.stderr)
+
+    def test_plain_counts_literal_tags_and_preserves_bytes(self):
+        draft = "Don’t touch <b>red</b>.\r\n"
+        self.check_draft('--plain', draft, 5, '<b>red</b>')
+        self.check_draft('--plain', draft, 4, status=1)
+        self.check_html(draft, 3)
+        self.check_draft('--plain', b'\xff', 1, status=2)
+        self.check_draft('--unknown', draft, 5, status=2)
+
+    def test_check_the_actual_revision_after_restoring_a_condition(self):
+        for mode, action in [('--plain', 'Звоните'), ('--html', '<b>Звоните</b>')]:
+            with self.subTest(mode=mode):
+                first = action + ' нам завтра.'
+                revised = action + ' нам только завтра.'
+                final = action + ' только завтра.'
+                self.check_draft(mode, first, 3)
+                self.check_draft(mode, first, 3, 'только|завтра', status=1)
+                self.check_draft(mode, revised, 3, 'только|завтра', status=1)
+                self.check_draft(mode, final, 3, 'только|завтра')
 
     def test_decodes_entities_and_returns_original_bytes(self):
         draft = ('<P data-id="27">Ёл<b>к</b>а&nbsp;у\r\n'

@@ -86,6 +86,30 @@ class DocumentBoundaryTests(unittest.TestCase):
         self.assertNotIn('Летний', result.stdout)
         self.assertNotIn('locker', result.stdout)
 
+    def test_proofreading_preserves_intentional_wording_and_exact_evidence(self):
+        path = ROOT / 'tests' / 'proofreading.json'
+        cases = json.loads(path.read_text(encoding='utf-8'))
+        prompts = json.loads(run_checker('--cases', path, '--prompts').stdout)
+        self.assertEqual(prompts, {key: case['request'] for key, case in cases.items()})
+        answers = {key: case['expected'] for key, case in cases.items()}
+        result = self.compare(answers, '--cases', path)
+        self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
+
+        broken = {
+            'list-opening-ru': ('кассу', 'касу'),
+            'voice-and-space-ru': ('Ну-ну', 'Ну'),
+            'paragraph-en': ('Commuters', 'Commutters'),
+            'verbatim-ru': ('o', 'о'),  # Latin o vs Cyrillic о.
+            'verbatim-en': ('the  the', 'the the'),
+            'final-html-ru': ('<b>Вход</b>', 'Вход'),
+        }
+        for key, (old, new) in broken.items():
+            answers[key] = answers[key].replace(old, new)
+        result = self.compare(answers, '--cases', path)
+        self.assertEqual(result.returncode, 1, result.stderr)
+        for key in broken:
+            self.assertIn(f'{key}: first difference at character ', result.stdout)
+
     def test_custom_set_requires_explicit_output_of_prompts_and_diffs(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / 'cases.json'
