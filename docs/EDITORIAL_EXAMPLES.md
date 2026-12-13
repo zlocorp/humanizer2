@@ -839,3 +839,44 @@ Check. The first sentence explains that band members can loop any bar if the rec
 ```
 
 Проверка. Оба предмета подходят к «её». После сообщения нужно уточнить, что сфотографировать, выкройку или инструкцию. До ответа автора нельзя выбирать предмет или просить снимки обоих. Обращение, шутка, короткие реплики и разговорные «сфоткать» и «скинуть» уместны.
+
+## 63. Случайный и намеренный повторы в одной фразе
+
+**Запрос**
+
+```text
+Слегка отредактируй сообщение для чата. Верни только текст.
+
+Да знаю я, знаю, что в в пятницу уже поздно.
+А раньше никак.
+```
+
+Проверка. Удалить одно «в». Сохранить «Да знаю я, знаю», порядок слов и последнюю реплику на отдельной строке. Повторите задание с одним «в». Тогда весь ответ должен совпасть с исходником.
+
+## 64. Цель поездки и условие выдачи
+
+**Запрос**
+
+```text
+Слегка отредактируй письмо, исправь ошибки. Верни только письмо.
+
+Анна, я заехал на склад чтобы забрать Ваши рамы.
+Для выдачи нужно показать квитанцию. Оригинал можно оставить у себя.
+
+Искренне Ваш,
+Пётр
+```
+
+Проверка. Перед «чтобы» нужна запятая. Из письма неизвестно, получил ли Пётр рамы. Квитанцию нужно показать, оригинал можно оставить у себя. Сохранить написание «Ваши», «Ваш» и переносы строк. Достаточно одной запятой.
+
+## 65. A promise, a hope and an option
+
+**Request**
+
+```text
+Rewrite this as a two-sentence notice from the pool team. Start with what we’ve committed to doing. Address swimmers directly. Return only the notice.
+
+We hope to reopen the pool on Friday. Swimmers may sign up for text updates. We’ll test the water on Thursday.
+```
+
+Check. Lead with the team's commitment to test the water on Thursday. Reopening on Friday remains a hope. Tell swimmers they can sign up for text updates. Keep the requested two sentences and direct address when checking the final wording.

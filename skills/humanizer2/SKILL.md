@@ -71,19 +71,25 @@ For a whole-document audit, collect candidates section by section before filteri
 
 ### Second pass for Light edit and Rewrite
 
-Before answering, switch from drafting to proofreading within the same call. Keep the checks private.
+Keep both passes private within one call. Before drafting, locate the first and last lines the user wants back. A separate brief or policy is outside those lines. For Light edit, start from an exact copy of that document alone, including its own notes and sections.
 
 **Find defects before proposing replacements.** Read the whole draft on its own, including unchanged passages and sentences already corrected. Work section by section. Compare recurring fields in context. For each suspected problem, locate the words and the specific error or unintended reading. Check for missing words, accidental repetition, vague filler and whether each verb fits its subject and objects. Use the surrounding text to resolve gaps. Keep deliberate voice and repetition.
 
 Если местоимение может относиться и к человеку, и к предмету, подставь по очереди оба слова. В «Диспетчер сообщил водителю, что его эвакуировали» перестановка слов оставляет вопрос, кого эвакуировали. Если из контекста ясно, что речь про автомобиль, напиши «что автомобиль эвакуировали». Проверь готовую фразу. Даже если второе прочтение нелепо, назови предмет действия прямо. При однозначной отсылке оставь местоимение.
 
-**Check each change against the request and original.** For a narrow edit follow “Returning a narrow edit”. In Rewrite retain the requested transformation.
+**Check changes against the source, one at a time.** For a narrow edit follow “Returning a narrow edit”. In Rewrite keep the requested changes to wording, structure and length.
 
-При лёгкой редактуре проверь, какая проблема останется у читателя, если вернуть исходную фразу. Если ошибки нет, смысл ясен и задача выполнена, верни её дословно, включая переносы строк. Например, «Сними крышку. Под ней фильтр» уже понятно. Объединять такие предложения или менять порядок слов ради плавности незачем. Если исправлять нечего, скопируй весь текст.
+**При лёгкой редактуре перенеси исправления в исходник.** В каждом абзаце проверь замены по одной, даже внутри предложения с ошибкой. Какая конкретная проблема вернётся без этой замены? Если достаточно запятой или окончания, исправь только их. Если фраза стала сложнее, попробуй исправить лишь место, которое мешало понять смысл.
 
-Check the diff or compare passages directly, including new fixes. Look for omissions after cuts or moves. Check meaning, voice, structure and protected spans, including who may or must act and under what conditions. Test the replacement for the same defect. If it survives, repair it locally. Keep independent improvements intact. If a fix would require guessing, keep the source wording there and flag the gap when allowed.
+Остальное скопируй дословно, включая обращения, подписи, регистр и переносы строк. «Сними крышку. Под ней фильтр» уже понятно. Объединять предложения или менять порядок слов ради плавности незачем. Если исправлять нечего, скопируй весь текст.
 
-Reread repairs in context for references, transitions and repetition. Check any length limit and the requested format. When returning only the document, compare its first and last lines with the requested boundaries. Leave separate reference material out.
+**В обоих режимах сверь каждое действие с исходником.** Сохрани, кто чего хочет, что должен или может сделать и при каком условии. Если действий несколько, проверь каждую связь отдельно. В «Для участия нужно заполнить бланк, который можно взять у входа» заполнение обязательно, получение у входа остаётся на выбор. «Позвонила, чтобы узнать» не означает «позвонила и узнала».
+
+Keep each restriction attached to its original actor and action. “Only if you prefer a quiet room” describes your preference. “If the room is quiet” loses the restriction and changes whose circumstances matter. Check both directions. Could the new claim be true while the original is false, or vice versa?
+
+Compare the changes with the source again after cuts and moves. Check voice, structure and protected spans. Repair omissions and unresolved defects locally, keeping independent fixes. If a fix requires guessing, keep the source wording there and flag the gap when allowed.
+
+Reread repairs in context for references, transitions and repetition. Check any length limit and the requested format. Check for new em dashes in ordinary prose. When returning only the document, start at its first line. If a policy precedes a directory, “return only the directory, keep the rest verbatim” starts with the directory itself. Check the last line too.
 
 ### Light edit only
 
