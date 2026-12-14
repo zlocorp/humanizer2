@@ -912,3 +912,37 @@ Scans of maps printed before 1920 are exempt from the daily download limit only 
 ```
 
 Check. An “Open” map printed in 1919 is exempt. An unmarked map from 1919 and an “Open” map from 1920 both count toward the daily limit of four. Publishing any scan requires credit, including an exempt scan.
+
+## 68. Что даёт разбор с режиссёром
+
+**Запрос**
+
+```text
+Сократи объявление до 32 слов. Объясни участникам, зачем приходить на разбор, что он даёт и как попасть на итоговый показ. Верни только объявление.
+
+На разборе режиссёр поможет вам выбрать сцену для показа. Приходите со своей записью. В фойе можно взять программу фестиваля.
+
+Участие в разборе может засчитываться как одна из двух обязательных репетиций. Решение принимает педагог.
+
+В прошлом году мы проводили такие встречи по воскресеньям. Теперь разбираем записи после занятий по средам.
+
+Даже если педагог зачёл разбор, место на итоговом показе не гарантировано. Состав участников определяет жюри после просмотра записей.
+```
+
+Проверка. Режиссёр помогает выбрать сцену. Педагог может зачесть разбор за одну из двух обязательных репетиций. Даже с зачётом участник может остаться без места на показе. Решение об участии принимает жюри по записям. Проверьте обе оговорки отдельно. Если осталось только предупреждение об отборе, читатель не узнает, что ему могут зачесть репетицию.
+
+## 69. What counts towards a funding application
+
+**Request**
+
+```text
+In at most 38 words, explain what the training day can count towards and how groups qualify for funding. Return only the notice.
+
+Teams need three verified field visits before applying for funding. The coordinator may count a training day as one of those visits if the whole team attends.
+
+Our visitor centre now has a larger meeting room. Tea is available next door.
+
+Completing three verified visits allows you to apply. Funding is competitive. A training day gives your application no preference.
+```
+
+Check. A team has two verified visits. Every member attends a training day. The coordinator may count the day as the third visit. If the coordinator agrees, the team can apply. Funding remains competitive and training gives the team no preference. Check both the coordinator’s discretion and the lack of preference.
