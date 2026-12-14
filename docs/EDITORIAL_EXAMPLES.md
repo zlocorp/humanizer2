@@ -982,3 +982,51 @@ Yep, we did it! Each of the runners get a medal. See you next week!
 ```
 
 Check. The correction is “Each of the runners gets a medal.” Give one optional suggestion separately. For example, “Yes” could replace “Yep” in a formal version. “Yep” fits the original post.
+
+## 73. Два занятия и постройка лодки
+
+**Запрос**
+
+```text
+Сократи текст до 25 слов для отчёта. Сохрани ход подготовки и результат. Верни только текст.
+
+Сначала участники прошли вводное занятие, собрали первую лодку, посмотрели фильм о парусах и прошли практическое занятие. Только после этого команда выиграла гонку. Нас очень порадовал результат.
+```
+
+Проверка. Участники собрали лодку после первого занятия, а фильм посмотрели до второго. Команда выиграла гонку после практического занятия. Если объединить оба занятия в начале отчёта, изменится ход подготовки. Лимит 25 слов.
+
+## 74. The last event comes first in the story
+
+**Request**
+
+```text
+Shorten this account to 22 words. Keep all three steps. Return only the text.
+
+Lea printed the map after she had marked the springs. Before marking them, she had checked the trail with a guide. The guide was a neighbour.
+```
+
+Check. Lea checked the trail with a guide, marked the springs and printed the map, in that order. The summary may lead with the printed map if the timing of the earlier steps remains clear. Limit 22 words.
+
+## 75. Два занятия одновременно
+
+**Запрос**
+
+```text
+Сократи до 23 слов для рассылки. Оставь оба занятия и открытие выставки. Верни только текст.
+
+Пока Маша учила детей делать бумагу, Игорь в соседнем зале показывал родителям, как переплетают книги. Когда оба занятия закончились, директор открыл выставку.
+```
+
+Проверка. Маша занималась с детьми в то же время, когда Игорь показывал переплёт родителям. Директор открыл выставку после обоих занятий. Лимит 23 слова.
+
+## 76. Unknown order
+
+**Request**
+
+```text
+Shorten to at most 20 words. Keep both tasks and what is known about their timing. Return only the summary.
+
+The journal records two tasks on Tuesday. Ben cleaned the lens. Bea packed the tripod. No one recorded which happened first. The journal had a green cover.
+```
+
+Check. Keep Tuesday, both people and their tasks. The journal leaves the order open. Saying that Ben and Bea worked simultaneously would also add a fact. Limit 20 words.

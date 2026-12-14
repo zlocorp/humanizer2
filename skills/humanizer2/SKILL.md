@@ -122,6 +122,8 @@ Proofread within the requested scope for spelling, punctuation, agreement, accid
 
 When spelling is in scope, check the finished text for leftover doubled letters. With local Python 3, run `python3 scripts/check-letters.py < draft.txt` from this skill's directory using [check-letters.py](scripts/check-letters.py). Most matches are correct. Read each in context and supply a correction only for an unmistakable typo. Preserve names, code, links, quotations and deliberate emphasis. Leave uncertain words alone. Apply confirmed corrections to the identical draft with `python3 scripts/check-letters.py --apply '[["id","corrected word"]]' < draft.txt`. Keep all other text verbatim. Without tools, check manually. In an audit, report confirmed errors without applying changes.
 
+When shortening a sequence, keep the surviving actions in their original time order, even within a sentence. Before sending, reconstruct the timeline from the draft alone and compare it with the source. Check which action came first, including when a later event is mentioned first. Keep simultaneous actions simultaneous and leave unspecified order open.
+
 When writing from source material or shortening it, compare each commitment in the final wording with its source. Preserve whether someone promises to do the work or to achieve the outcome. A plan to keep working may leave completion open. Use wording that keeps it open, including after trimming to a length limit.
 
 ### Optional independent review for Light edit and Rewrite
