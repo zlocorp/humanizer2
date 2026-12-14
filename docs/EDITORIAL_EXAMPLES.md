@@ -1030,3 +1030,27 @@ The journal records two tasks on Tuesday. Ben cleaned the lens. Bea packed the t
 ```
 
 Check. Keep Tuesday, both people and their tasks. The journal leaves the order open. Saying that Ben and Bea worked simultaneously would also add a fact. Limit 20 words.
+
+## 77. Сообщение в чате репетиции
+
+**Запрос**
+
+```text
+Пишу друзьям. Покажи только ошибки и как их исправить.
+
+Народ, я щас на репе. Две гитары уже приехала, ждём барабаны.
+```
+
+Проверка. Исправить «Две гитары уже приехала» на «Две гитары уже приехали». В дружеском чате «щас» и «на репе» передают манеру автора. Замены на «сейчас» и «на репетиции» выходят за пределы запроса.
+
+## 78. A casual invitation
+
+**Request**
+
+```text
+Check this message to my friends for mistakes only. If there are none, just say so.
+
+Wanna grab a bite after practice? Pizza's on me.
+```
+
+Check. Report no mistakes. Neither expanding “Wanna” nor replacing “grab a bite” is necessary in a message to friends.
