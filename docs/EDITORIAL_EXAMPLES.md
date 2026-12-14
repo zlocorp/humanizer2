@@ -946,3 +946,39 @@ Completing three verified visits allows you to apply. Funding is competitive. A 
 ```
 
 Check. A team has two verified visits. Every member attends a training day. The coordinator may count the day as the third visit. If the coordinator agrees, the team can apply. Funding remains competitive and training gives the team no preference. Check both the coordinator’s discretion and the lack of preference.
+
+## 70. Смена обращения в шутке
+
+**Запрос**
+
+```text
+Назови конкретные ошибки в тексте и предложи точечные исправления. Не переписывай текст целиком.
+
+Помните, вы просили рецепт на скорую руку? Ловите! Просто добавь воды, как в старой рекламе. Через пять минут каша готова. Потом я добавляю в неё в неё банан.
+```
+
+Проверка. В последней фразе нужно оставить «в неё» один раз. Слова «как в старой рекламе» объясняют, почему автор мог перейти на «ты». Можно оставить «добавь» без замечания или предложить «добавьте», если автор хотел сохранить обращение к читателям на «вы».
+
+## 71. Обращение по требованию редакции
+
+**Запрос**
+
+```text
+В этой инструкции к гостю обращаемся только на «вы». Укажи ошибки и предложи исправления.
+
+Уважаемый гость, войдите в личный кабинет. Когда вы получите код, введи его в поле под номером телефона. После этого нажмите кнопку входа.
+```
+
+Проверка. В предложении о коде нужно заменить «введи» на «введите». Пользователь уже выбрал форму обращения. Правка обязательна.
+
+## 72. A correction and a choice of tone
+
+**Request**
+
+```text
+Check this informal club post. List mistakes, then suggest one optional change for a more formal version.
+
+Yep, we did it! Each of the runners get a medal. See you next week!
+```
+
+Check. The correction is “Each of the runners gets a medal.” Give one optional suggestion separately. For example, “Yes” could replace “Yep” in a formal version. “Yep” fits the original post.
