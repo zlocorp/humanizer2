@@ -3,6 +3,7 @@
 import json
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -10,10 +11,10 @@ from pathlib import Path
 SCRIPT = Path(__file__).resolve().parents[1] / 'skills' / 'humanizer2' / 'scripts' / 'check-quotes.py'
 
 
-def check(payload):
+def check(payload, *args):
     if not isinstance(payload, bytes):
         payload = json.dumps(payload, ensure_ascii=False).encode('utf-8')
-    return subprocess.run([sys.executable, str(SCRIPT)], input=payload, capture_output=True)
+    return subprocess.run([sys.executable, str(SCRIPT), *args], input=payload, capture_output=True)
 
 
 class QuoteTests(unittest.TestCase):
@@ -40,6 +41,68 @@ class QuoteTests(unittest.TestCase):
         self.assertEqual(result.returncode, 1)
         self.assertEqual(result.stderr, b'Quotes missing from source: 1, 2, 3, 4, 5, 6.\n')
 
+    def test_source_file_preserves_exact_line_endings(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'Лист 8.txt'
+            original = 'Гул.\r\nСлёт птиц.'.encode()
+            path.write_bytes(original)
+            result = check({'quotes': ['Гул.\r\nСлёт']}, '--source', path)
+            self.assertEqual((result.returncode, result.stdout, result.stderr), (0, b'', b''))
+            result = check({'quotes': ['Гул.\nСлёт']}, '--source', path)
+            self.assertEqual((result.returncode, result.stdout), (1, b''))
+            self.assertEqual(path.read_bytes(), original)
+
+    def test_pairs_render_in_requested_order_with_duplicates(self):
+        pairs = [['ssee', 'see'], ['Плаан  №8', 'План №8'], ['ssee', 'see']]
+        source = 'Плаан  №8\r\nWe ssee it.'
+        expected = '«ssee» → «see»\n«Плаан  №8» → «План №8»\n«ssee» → «see»\n'.encode()
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'note.txt'
+            path.write_bytes(source.encode())
+            for result in (check({'source': source, 'pairs': pairs}, '--pairs'),
+                           check({'pairs': pairs}, '--pairs', '--source', path)):
+                self.assertEqual((result.returncode, result.stdout, result.stderr),
+                                 (0, expected, b''))
+            self.assertEqual(path.read_bytes(), source.encode())
+
+    def test_mismatched_pairs_do_not_print_even_valid_lines(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'note.txt'
+            path.write_bytes('Коот  идёт.'.encode())
+            pairs = [['Коот', 'Кот'], ['Коот идёт', 'Кот идёт'], ['идет', 'идёт']]
+            result = check({'pairs': pairs}, '--source', path, '--pairs')
+            self.assertEqual((result.returncode, result.stdout), (1, b''))
+            self.assertEqual(result.stderr, b'Quotes missing from source: 2, 3.\n')
+
+    def assert_invalid(self, data, *args):
+        result = check(data, *args)
+        self.assertEqual(result.returncode, 2)
+        self.assertEqual(result.stdout, b'')
+        self.assertTrue(result.stderr)
+        self.assertNotIn(b'private', result.stderr)
+        self.assertNotIn(b'Traceback', result.stderr)
+
+    def test_conflicting_or_unreadable_source_never_uses_inline_copy(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'private-note.txt'
+            self.assert_invalid({'quotes': ['private']}, '--source', path)
+            path.write_bytes(b'private\xff')
+            self.assert_invalid({'pairs': [['private', 'word']]}, '--source', path, '--pairs')
+            path.write_bytes(b'original')
+            self.assert_invalid({'source': 'private', 'quotes': ['private']}, '--source', path)
+            self.assert_invalid({'source': 'private', 'pairs': [['private', 'word']]},
+                                '--source', path, '--pairs')
+
+    def test_invalid_pairs_fail_without_partial_output(self):
+        for pairs in (None, [], 'ab', ['ab'], [['a']], [['a', 'b', 'c']], [['', 'b']],
+                      [['a', '']], [[None, 'b']], [['a', 1]], [['a', 'b'], ['a', 'b\nc']],
+                      [['a\r', 'b']], [['a\n', 'b']], [['a', 'b\r']]):
+            with self.subTest(pairs=pairs):
+                self.assert_invalid({'source': 'private a\r a\n', 'pairs': pairs}, '--pairs')
+        self.assert_invalid({'source': 'private', 'quotes': ['private']}, '--pairs')
+        self.assert_invalid({'source': 'private', 'pairs': [['private', 'word']]})
+        self.assert_invalid({'pairs': [['private', 'word']]}, '--pairs')
+
     def test_invalid_input_does_not_disclose_content(self):
         for data in (b'\xff', b'{"source":', [], {'source': 'private'},
                      b'{"source":"private","quotes":["private"],"quotes":[]}',
@@ -47,12 +110,7 @@ class QuoteTests(unittest.TestCase):
                      {'source': 'private', 'quotes': ['']}, {'source': 'private', 'quotes': [0]},
                      {'source': 'private', 'quotes': [], 'extra': 1}):
             with self.subTest(data=data):
-                result = check(data)
-                self.assertEqual(result.returncode, 2)
-                self.assertEqual(result.stdout, b'')
-                self.assertTrue(result.stderr)
-                self.assertNotIn(b'private', result.stderr)
-                self.assertNotIn(b'Traceback', result.stderr)
+                self.assert_invalid(data)
 
 
 if __name__ == '__main__':
