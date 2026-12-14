@@ -12,6 +12,8 @@ Produce clear, natural prose that fits the task and its reader. Work in Russian 
 
 ### Hard length limit
 
+Before shortening, follow each requested topic through the entire source. Gather what separate passages say about it. If one says what an action achieves or counts toward and another limits what it guarantees, keep both. Connect the action to its stated purpose. Eligibility and priority are separate claims. When combining clauses, check who qualifies, who goes first and whom each exception covers. If a condition changes scope, separate the clauses and cut elsewhere.
+
 Build a new short sentence around each fact. Permission to shorten includes permission to change the source syntax. When a switch caused a loss, keep **what changed and what was lost**. Keep the author's planned work, its pace and the reader's action.
 
 Source: «Когда мы перешли на другую программу, исчезли пометки. Буду потихоньку заносить их снова. Если заметите пропуск, пожалуйста, сообщите мне».

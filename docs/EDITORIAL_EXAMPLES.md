@@ -880,3 +880,35 @@ We hope to reopen the pool on Friday. Swimmers may sign up for text updates. We�
 ```
 
 Check. Lead with the team's commitment to test the water on Thursday. Reopening on Friday remains a hope. Tell swimmers they can sign up for text updates. Keep the requested two sentences and direct address when checking the final wording.
+
+## 66. Кому достанется грядка
+
+**Запрос**
+
+```text
+Сократи объявление до 30 слов. Сохрани правила подачи заявок и распределения грядок. Верни только объявление.
+
+Подать заявку на грядку в городском огороде может любой житель города. В прошлом сезоне мы расширили огород и проложили новые дорожки.
+
+Сначала распределим грядки между теми, у кого в прошлом сезоне здесь не было грядки. Затем рассмотрим остальные заявки.
+
+У нас две очереди. Время подачи заявки определяет место только внутри своей очереди.
+```
+
+Проверка. Подать заявку может любой горожанин. Анна подала заявку утром, Олег вечером. В прошлом сезоне у Анны здесь была грядка, а у Олега нет. Первой рассмотрят заявку Олега. Если в прошлом сезоне оба были без грядки, первой рассмотрят заявку Анны.
+
+## 67. Which maps count toward the download limit
+
+**Request**
+
+```text
+Shorten this archive notice to 28 words or fewer. Keep the download and publication rules. Return only the notice.
+
+Each visitor may download up to four map scans per day. The catalogue lists the printing date beneath each map.
+
+Whenever you publish a scan, you must credit the archive. You can find our name at the top of the catalogue page.
+
+Scans of maps printed before 1920 are exempt from the daily download limit only if the map is marked “Open”. No other exemptions apply.
+```
+
+Check. An “Open” map printed in 1919 is exempt. An unmarked map from 1919 and an “Open” map from 1920 both count toward the daily limit of four. Publishing any scan requires credit, including an exempt scan.
