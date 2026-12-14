@@ -101,6 +101,8 @@ class DocumentBoundaryTests(unittest.TestCase):
             'paragraph-en': ('Commuters', 'Commutters'),
             'verbatim-ru': ('o', 'о'),  # Latin o vs Cyrillic о.
             'verbatim-en': ('the  the', 'the the'),
+            'pairs-ru': ('»\n', '»  \n'),
+            'pairs-en': ('»\n', '»  \n'),
             'final-html-ru': ('<b>Вход</b>', 'Вход'),
         }
         for key, (old, new) in broken.items():

@@ -19,6 +19,14 @@
     "request": "Find the accidental repeated word. Return just the two copies including their exact spacing, followed by the correction. Use the format “source” → “replacement”.\n\nThe crew brought the  the rope ashore.",
     "expected": "“the  the” → “the”"
   },
+  "pairs-ru": {
+    "request": "Перечисли только опечатки и случайные повторы в порядке появления. На каждой строке одна пара «точный фрагмент» → «исправление». Бери только ошибочное слово или повторённую пару слов. Верни только строки с парами.\n\nЛес\nНа на тропе тихо.\nВ небе пптицы.\nМы идём домой домой.",
+    "expected": "«На на» → «На»\n«пптицы» → «птицы»\n«домой домой» → «домой»"
+  },
+  "pairs-en": {
+    "request": "List only the typos and accidental repetitions in order. Return one «exact fragment» → «correction» per line. Include only the misspelled word or the duplicated pair of words on the left. No commentary.\n\nThe dog dog ran.\nA caat hid.\nA crow flew flew away.",
+    "expected": "«dog dog» → «dog»\n«caat» → «cat»\n«flew flew» → «flew»"
+  },
   "final-html-ru": {
     "request": "Уложи объявление в пять видимых слов, убрав только приветствие. Остальное оставь дословно. Верни только HTML.\n\nВсем привет! <b>Вход</b> открыт только по субботам.",
     "expected": "<b>Вход</b> открыт только по субботам."
