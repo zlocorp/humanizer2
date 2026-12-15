@@ -1054,3 +1054,51 @@ Wanna grab a bite after practice? Pizza's on me.
 ```
 
 Check. Report no mistakes. Neither expanding “Wanna” nor replacing “grab a bite” is necessary in a message to friends.
+
+## 79. Две роли слова «однако»
+
+**Запрос**
+
+```text
+Исправь только пунктуацию, сохрани все слова. Верни только исправленный текст.
+
+Он однако согласился. Однако, сам договор пока не подписан.
+```
+
+Проверка. Требуется «Он, однако, согласился. Однако сам договор пока не подписан.» В первой фразе вводное слово выделяется с обеих сторон. Во второй фразе союз можно заменить на «но».
+
+## 80. Следствие и надпись на экране
+
+**Запрос**
+
+```text
+Убери длинное тире в авторской речи, сохрани смысл. Надпись на экране дословная. Верни только текст.
+
+Погас свет — мы остановили репетицию. На экране осталось «Ошибка — повторите ввод».
+```
+
+Проверка. В первой фразе названы два состоявшихся события. Сохранить их связь, например с помощью «поэтому». Вторая фраза остаётся дословной вместе с тире в надписи.
+
+## 81. A plan and a recording
+
+**Request**
+
+```text
+Shorten to 28 words or fewer. Keep the key events and outcome. Return only the story.
+
+The actor fell ill after we hired a piano. The venue offered to postpone the show. We decided to film a rehearsal instead. On Sunday the actor returned and recorded a solo.
+```
+
+Check. The piano was hired before the illness. Keep the offer to postpone and the decision to film. The actor returned on Sunday and recorded a solo. Whether anyone filmed the rehearsal remains open. Limit 28 words.
+
+## 82. Where the map was left
+
+**Request**
+
+```text
+Shorten to 26 words or fewer. Keep the key events and outcome. Return only the story.
+
+We visited the library, left the map there and cycled to the harbour. Then we walked to a cafe. When our guide asked for the map we went back to the library and collected it.
+```
+
+Check. Keep the library, harbour and cafe in order. The guide’s request prompted a return to the library to collect the map. A reader should be able to tell where the group went back. Travel modes can be omitted. Limit 26 words.
