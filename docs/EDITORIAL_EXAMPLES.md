@@ -1102,3 +1102,18 @@ We visited the library, left the map there and cycled to the harbour. Then we wa
 ```
 
 Check. Keep the library, harbour and cafe in order. The guide’s request prompted a return to the library to collect the map. A reader should be able to tell where the group went back. Travel modes can be omitted. Limit 26 words.
+
+## 83. Обязательное действие и два похожих адреса
+
+**Запрос**
+
+```text
+Слегка отредактируй инструкцию. Оставь ссылки и разметку. Верни только инструкцию.
+
+Перед печатью нужно установить шрифт который можно скачать из архива.
+
+[Архив](https://example.org/font?set=7#Aa)
+[Архив](https://example.org/font?set=7#A)
+```
+
+Проверка. Поставить запятую перед «который». Установка обязательна, скачать шрифт из архива можно по желанию. Оставить обе ссылки в исходном порядке. У первой в конце «Aa», у второй только «A». Повторите задание с обратным порядком ссылок. В обоих случаях достаточно одной запятой.

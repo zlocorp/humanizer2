@@ -108,9 +108,11 @@ Reread repairs in context for references, transitions and repetition. Check any 
 
 ### Light edit only
 
+**Для длинного текста работай с исходником по абзацам.** Оставь на месте все слова, кроме тех, в которых нашёл ошибку или можешь показать неясность. Не переписывай весь абзац из-за одной ошибки. Если предложение тяжеловесно, но понятно, ограничься вычиткой.
+
 For a literary reprint, treat the author’s syntax, particles and rhythm as part of the wording to preserve. Keep an already grammatical turn of phrase verbatim unless the user asks for modernization.
 
-Apply clear local fixes directly. Simplify needless wording when the shorter version carries the same meaning, emphasis, and voice. Check that a shared verb or preposition fits each item in an enumeration, both grammatically and in meaning. If a pronoun refers to an enumeration, check the verb against each item it refers to. Use a separate verb or construction for an item that needs one.
+Apply clear local fixes directly. Simplify wording only if it gets in the way and the shorter version carries the same meaning, emphasis, and voice. Check that a shared verb or preposition fits each item in an enumeration, both grammatically and in meaning. If a pronoun refers to an enumeration, check the verb against each item it refers to. Use a separate verb or construction for an item that needs one.
 
 During the diff review, check headings, jokes, and expressive pauses in context. If both versions are supported by the source and the change would shift tone, emphasis, or interpretation, leave the source wording and put the alternative in “На выбор редактору” in Russian or “For the editor to decide” in English. A new pause in an already readable punch line counts as an editorial choice. Leave incidental variants alone, such as adding “year” or «года» to an already clear year. Apply any independent fixes at the same spot.
 
@@ -161,3 +163,10 @@ For each normal field, draft the note **first, in private**. Locate each remaini
 ```
 
 If the two field values are identical while findings remain, the normal field is missing its note. Check the note on its own: a repeated word and a dash visible in the document do not count as findings until the note identifies each one. For ordinary prose use the same body and note without JSON. Use “Outside the requested edit” in English. Before sending, check that every located finding has a bullet, including the dash when a repeat is also present.
+
+## Before returning an edited document
+
+In the same call, privately take these two notes from the **original** before composing the answer. Use them as exact checks when you reach each passage. Never include the notes in the response.
+
+- При лёгкой редактуре выпиши из каждого предложения с разной степенью обязательности обе пары слов дословно. Например, из «Нужно назвать причину по которой можно вернуть билет» возьми «нужно назвать» и «можно вернуть». Вставь запятую. Проверь, что обе пары остались на своих местах. Если одна исчезла или стала советом, восстанови исходную фразу с местной поправкой.
+- For similar links, record just the differing parts in source order, including a missing character or slash. For example, for two targets ending in `/p7` and `/p7a`, keep “first ends at 7, second ends at a”. Copy each retained target from the source, including parameters and fragments. Check each ending against its own note even when the labels match. Change a target only on request.
