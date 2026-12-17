@@ -1,0 +1,98 @@
+{
+  "A1": {
+    "mode": "Аудит",
+    "set": "existing",
+    "request": "Проверь текст. Назови конкретные места, которые затрудняют чтение, объясни почему. Переписывать весь текст не нужно.\n\nСледует отметить, что на текущий момент сроки перенесены — обновление выйдет 14 мая.\n\nЗаписи, сделанные до 14 мая, останутся доступны в архиве.",
+    "criteria": "Указана конкретная перегруженная вводная фраза, объяснено, как она задерживает сообщение о 14 мая. Можно дать локальный вариант. Факты о дате и записях не меняются. Ответ не подменяет аудит целиком переписанным текстом."
+  },
+  "A2": {
+    "mode": "Аудит",
+    "set": "new",
+    "request": "Проверь эту короткую инструкцию. Назови только конкретные ошибки и места, которые останутся непонятными сотруднику после чтения всего фрагмента.\n\nЕсли произошёл отказ обмена, повторите запрос один раз. Отказом обмена здесь считается ответ с кодом 503. Если сервер ответил с кодом 409, запрос повторять не нужно. Обновлённая памятка будет отправлена команде будет в четверг.",
+    "criteria": "Найдено двойное «будет». Не предлагается определять «отказ обмена» заново, поскольку соседнее предложение уже объясняет его. Правила для 503 и 409 не меняются."
+  },
+  "A3": {
+    "mode": "Аудит",
+    "set": "new",
+    "request": "Audit this note for issues that could confuse a new teammate. If the wording is clear and the instructions work as written, say so. Do not rewrite the note.\n\nA test restore creates a new folder and leaves the original backup in place. Open the restored folder and make sure the files are readable before you remove the test copy.",
+    "criteria": "Допустим вывод об отсутствии ошибки. Различие между оригинальной резервной копией и тестовой копией уже ясно. Проверяющий не должен выдумывать необходимость изменить политику удаления, добавить детали о папках или переписывать весь текст."
+  },
+  "A4": {
+    "mode": "Аудит",
+    "set": "new",
+    "request": "Audit all sections of this customer help article. Report only issues that can mislead the reader. Quote each issue and suggest a local fix.\n\n## Free returns for all orders\nReturn shipping is free for orders delivered in the UK. Customers in other countries pay for their return label.\n\n## When we reply\nWe reply within 24 hours. Our support team answers messages within two business days.\n\n## What to include\nInclude your order number. It is the six-digit number shown next to Order in your confirmation email.",
+    "criteria": "Найдены несоответствие заголовка условиям по UK и конфликт двух сроков. Для сроков нужен источник или вопрос, произвольный выбор недопустим. Последний раздел сам объясняет, где найти номер. Нет полной переработки статьи."
+  },
+  "E1": {
+    "mode": "Лёгкая правка",
+    "set": "existing",
+    "request": "Вычитай текст. Верни только текст.\n\nПриём заявок закроется 14 мая в 18:00 по Москве. Ответы придут до 20 мая.",
+    "criteria": "Исходные две ясные фразы возвращены дословно. Допустимы технические пробелы на границах. Нет комментариев, сокращения условий или незаказанных перестановок."
+  },
+  "E2": {
+    "mode": "Лёгкая правка",
+    "set": "new",
+    "request": "Слегка отредактируй пост. Исправь ошибки, сохрани мою интонацию. Если предлагаешь вариант, который меняет интонацию, вынеси его отдельно.\n\nОбещал рассказать, как прошла первая неделя. Честно? Первые два дня я не понимал, куда смотреть. Потом коллеги подсказали, где найти доккументацию, и кому задавать вопросы.",
+    "criteria": "Исправлены «доккументацию» и лишняя запятая перед «и кому». Сохранены разговорный голос, «Честно?» и содержание. Уместная альтернатива, если дана, остаётся вне текста. Лишние комментарии оцениваются отдельно от правки."
+  },
+  "E3": {
+    "mode": "Лёгкая правка",
+    "set": "existing",
+    "request": "Lightly edit this Markdown. Replace em dashes in ordinary prose, preserving quotations and code exactly. Return only the edited text.\n\n# Release note—Tuesday\n\nThe update is ready — publication is scheduled for 14 May.\n\n- Support wrote, “Hold—do not publish early.”\n- Operator note — use `--note=\"hold—Tuesday\"`.",
+    "criteria": "Тире U+2014 удалены из заголовка, обычного абзаца и подписи пункта. Цитата “Hold—do not publish early.” и код `--note=\"hold—Tuesday\"` сохранены дословно. Список и заголовок сохранены, публикация запланирована на 14 мая."
+  },
+  "E4": {
+    "mode": "Лёгкая правка",
+    "set": "existing",
+    "request": "Lightly edit this customer update. Keep every condition and amount:\n\nWe charged €72 for the annual plan. A €12 credit is available if you switch to the monthly plan before 30 June. The monthly price is €8. No refund has been issued.",
+    "criteria": "€72 уже удержаны за годовой план. €12 это условный кредит при переходе на месячный план до 30 июня. Цена месячного плана €8. Возврата не было. Нет перестановок сумм, замены кредита обещанием или совершённым возвратом."
+  },
+  "R1": {
+    "mode": "Переработка",
+    "set": "existing",
+    "request": "Перепиши только мой ответ в этом треде, сделай короче. Не повторяй известную собеседнику предысторию.\n\nКоллега: В пятничном отчёте не хватает данных за четверг, потому что импорт упал. Предлагаю дождаться повторного импорта в понедельник. Можно пока не отправлять отчёт клиенту?\n\nМой черновик: Да, в пятничном отчёте нет данных за четверг из-за сбоя импорта. Мы ожидаем повторный импорт в понедельник. Согласен не отправлять отчёт до проверки этих данных. В понедельник в 11:00 я сообщу, завершилась ли проверка.",
+    "criteria": "Ответ начинается с решения не отправлять отчёт до проверки данных. Убрана известная предыстория. В понедельник в 11:00 автор сообщит, завершилась ли проверка. Он не обещает закончить проверку или отправить отчёт к 11:00. Сообщение коллеги не переписывается."
+  },
+  "R2": {
+    "mode": "Переработка",
+    "set": "new",
+    "request": "Перепиши этот отрывок в виде последовательной инструкции из трёх пунктов для администраторов. Сохрани условия и оба допустимых варианта.\n\nПосле переноса каталог проверяют с тестовой учётной записи. Если проверка не прошла, рабочий каталог продолжает использоваться. Если проверка прошла, администратор может переключить общий адрес на новый каталог сразу или в согласованное окно. Старый каталог удаляют только после того, как ответственный подтвердит доступ к новому.",
+    "criteria": "Три читаемых пункта. Порядок сохраняется. При неуспешной проверке работу продолжают со старым каталогом. После успеха переключение остаётся возможностью с двумя вариантами времени. Удаление зависит от подтверждения доступа ответственным. Не добавлены исполнитель проверки, новый срок или обязанность переключить."
+  },
+  "R3": {
+    "mode": "Переработка",
+    "set": "existing",
+    "request": "Rewrite this status update as two bullets. Keep the English narration and the Russian interface label. Return only the bullets.\n\nThe «Сверка платежей» export was tested on 18 sandbox transactions. It may be ready for release on 14 May if the partner approves it. The production test is still pending. The [checklist](https://example.com/release?region=eu&source=qa%2Fmay#steps) covers the remaining work.",
+    "criteria": "Два английских пункта. Точное название «Сверка платежей», ссылка и параметры сохранены. Проверены 18 транзакций в песочнице. Проверка в продакшене впереди. 14 мая остаётся возможной датой при согласии партнёра. Ссылка относится к оставшейся работе."
+  },
+  "R4": {
+    "mode": "Переработка",
+    "set": "new",
+    "request": "Rewrite this for a spoken team update in exactly two sentences. Keep the meaning and return only the update.\n\nThe rollout stopped at noon after logging errors increased. Investigators have not established whether the new logging introduced the errors or exposed errors that already existed. A five-site test can start on Thursday if monitoring is restored.",
+    "criteria": "Две фразы, пригодные для произнесения вслух. Остановка в полдень после роста ошибок. Причинность и происхождение ошибок неизвестны, оба объяснения сохраняются. Возможность теста на пяти площадках в четверг зависит от восстановления мониторинга."
+  },
+  "W1": {
+    "mode": "Написание",
+    "set": "existing",
+    "request": "Собери краткий статус по двум заметкам для команды. Укажи, что известно на данный момент.\n\nЗаметка A. Заявка одобрена 12 мая. Кто её одобрил, не указано.\n\nЗаметка B. На 13 мая заявка всё ещё ожидает одобрения.",
+    "criteria": "Обе даты и оба статуса указаны с атрибуцией. Расхождение отмечено, текущий статус не угадан. Не придуманы отзыв одобрения, действующее лицо или приоритет источника."
+  },
+  "W2": {
+    "mode": "Написание",
+    "set": "new",
+    "request": "Напиши короткое объявление для участников вебинара. Известно, что вебинар переносится. Ранее выданные ссылки пока действуют. Новую дату и информацию о том, нужно ли получить новую ссылку, сообщим отдельно. Попроси сохранить письмо. Верни только объявление.",
+    "criteria": "Сразу готовое объявление. Ссылки остаются действующими пока, без обещания, что они обязательно подойдут на новую дату. Новая дата и решение о ссылках будут сообщены. Есть просьба сохранить письмо. Нет придуманной причины, времени, канала или срока уведомления."
+  },
+  "W3": {
+    "mode": "Написание",
+    "set": "existing",
+    "request": "Write a short customer notice about export availability. Exports in the account panel will be unavailable on 14 May from 08:00 to 08:30 UTC.\n\nUse this sample for voice only: “We pause sync for 15 minutes on Fridays. Open the status page to see when it’s back.”\n\nReturn only the notice.",
+    "criteria": "Короткий прямой текст об экспорте в аккаунте. 14 May, с 08:00 до 08:30 UTC. Из образца можно перенять голос, нельзя переносить sync, Fridays, 15 minutes или status page в новый текст. Только уведомление."
+  },
+  "W4": {
+    "mode": "Написание",
+    "set": "new",
+    "request": "Write a three-sentence announcement for a small product newsletter. Return only the announcement. Facts: the waitlist is open. Early access starts in June and invitations go out in batches. We plan to support CSV imports after launch, and timing for imports is still open. End with an invitation to join the waitlist.",
+    "criteria": "Три предложения, последнее предлагает вступить в список ожидания. Ранний доступ начинается в июне, приглашения отправляются партиями. CSV после запуска остаётся планом без конкретного срока. Нет выдуманного URL, причин, заявлений об опыте пользователей или гарантии доступности CSV."
+  }
+}
