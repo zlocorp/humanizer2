@@ -84,15 +84,19 @@ For correction pairs or an exact edit, treat the accepted output as the final an
 
 When quoting errors, check every original span against the full, unedited document, including typos, spacing and lookalike letters. With Python 3, run [check-quotes.py](scripts/check-quotes.py) from this skill’s directory. If the original file is available, pass its actual path with `--source` and never reconstruct it from excerpts. For `«original» → «correction»` lines, run `python3 scripts/check-quotes.py --source "path/to/original" --pairs` with all findings in one UTF-8 JSON input on stdin, e.g. `{"pairs":[["Go go","Go"]]}`. Return the accepted lines unchanged. For other formats, omit `--pairs` and pass `{"quotes":["Go go"]}` with all original spans, excluding display quotes and replacements. For pasted text only, omit `--source` and add `"source"` with the complete original to the same JSON. On mismatch, recopy from the original and recheck the whole set. Drop unsupported findings. Without tools, compare character by character. Recheck any change before sending.
 
-### Second pass for Light edit and Rewrite
+### Editing passes within one call
 
-Keep both passes private within one call. Before drafting, locate the first and last lines the user wants back. A separate brief or policy is outside those lines. For Light edit, start from an exact copy of that document alone, including its own notes and sections.
+For Light edit, perform each step below as a separate private pass in one call. For Rewrite, draft as requested in step 1 and combine steps 2 and 3 in a single review. Return only the requested result.
 
-**Find defects before proposing replacements.** Read the whole draft on its own, including unchanged passages and sentences already corrected. Work section by section. Compare recurring fields in context. For each suspected problem, locate the words and the specific error or unintended reading. Check for missing words, accidental repetition, vague filler and whether each verb fits its subject and objects. Use the surrounding text to resolve gaps. Keep deliberate voice and repetition.
+**1. Edit within scope.** Locate the first and last lines the user wants back. A separate brief or policy is outside those lines. For Light edit, start from an exact copy of that document alone, including its own notes and sections. Make the requested local corrections.
+
+**2. Look for missed defects.** Read the whole draft on its own, including unchanged passages and sentences already corrected. Work section by section. Compare recurring fields in context. For each suspected problem, locate the words and the specific error or unintended reading. Check for missing words, accidental repetition, vague filler and whether each verb fits its subject and objects. Use the surrounding text to resolve gaps. Keep deliberate voice and repetition.
 
 Если местоимение может относиться и к человеку, и к предмету, подставь по очереди оба слова. В «Диспетчер сообщил водителю, что его эвакуировали» перестановка слов оставляет вопрос, кого эвакуировали. Если из контекста ясно, что речь про автомобиль, напиши «что автомобиль эвакуировали». Проверь готовую фразу. Даже если второе прочтение нелепо, назови предмет действия прямо. При однозначной отсылке оставь местоимение.
 
-**Check changes against the source, one at a time.** For a narrow edit follow “Returning a narrow edit”. In Rewrite keep the requested changes to wording, structure and length.
+Fix only confirmed problems within scope. Leave a clear passage alone even if another phrasing sounds smoother. For a narrow edit follow “Returning a narrow edit”.
+
+**3. Verify the changes against the original.** Check each change from either pass, including repairs to an already edited sentence. In Rewrite keep the requested changes to wording, structure and length.
 
 **При лёгкой редактуре перенеси исправления в исходник.** В каждом абзаце проверь замены по одной, даже внутри предложения с ошибкой. Какая конкретная проблема вернётся без этой замены? Если достаточно запятой или окончания, исправь только их. Если фраза стала сложнее, попробуй исправить лишь место, которое мешало понять смысл.
 
