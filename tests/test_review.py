@@ -30,6 +30,40 @@ def fixes(*pairs):
 
 
 class IndependentReviewTests(unittest.TestCase):
+    def test_alignment_preserves_both_documents_and_task(self):
+        examples = [
+            ('', ''), ('', 'Intro'), ('Intro', ''), ('A\nA\n', 'A\nA\n'),
+            ('Зал\r\nСвет\r\nОкно', 'Зал\r\nНовый свет\r\nОкно'),
+            ('One\nTwo\nThree\n', 'Three\nOne\n'),
+            ('{"draft":"a"}\n\nB', '{"draft":"a"}\n\nC\nD\n'),
+        ]
+        for source, draft in examples:
+            with self.subTest(source=source):
+                data = dict(task='Keep my voice.\nСохрани шутки.', source=source, draft=draft)
+                result = invoke(json.dumps(data).encode(), '--align')
+                self.assertEqual(result.returncode, 0, result.stderr)
+                obj = json.loads(result.stdout)
+                self.assertEqual(set(obj), {'task', 'segments'})
+                self.assertEqual(obj['task'], data['task'])
+                for key in ('source', 'draft'):
+                    text = ''.join(s if isinstance(s, str) else s[key] for s in obj['segments'])
+                    self.assertEqual(text, data[key])
+
+    def test_changed_passages_are_paired_without_hints(self):
+        data = dict(task='Edit', source='A\nold\nC', draft='A\nnew\nC')
+        result = invoke(json.dumps(data).encode(), '--align')
+        self.assertEqual(json.loads(result.stdout)['segments'],
+                         ['A\n', {'source': 'old\n', 'draft': 'new\n'}, 'C'])
+
+    def test_alignment_rejects_mixed_operations_and_incomplete_data(self):
+        for obj, extra in [({'source': '', 'draft': ''}, []),
+                           ({'source': '', 'draft': '', 'task': []}, []),
+                           ({'source': '', 'draft': '', 'task': '', 'review': {}}, []),
+                           ({'source': '', 'draft': '', 'task': ''}, ['--restore-link'])]:
+            result = invoke(json.dumps(obj).encode(), '--align', *extra)
+            self.assertEqual(result.returncode, 2)
+            self.assertEqual(result.stdout, b'')
+
     def test_only_optional_section_uses_bundled_files(self):
         skill = (SKILL / 'SKILL.md').read_text(encoding='utf-8')
         start = skill.index('### Optional independent review')

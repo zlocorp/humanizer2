@@ -56,7 +56,15 @@ python3 scripts/check_document_boundaries.py --cases tests/exact_edits.json answ
 printf '%s' '{"source":"Seat 7. Row 7.","edits":[["Seat 7","Seat 8"]],"draft":"Seat 8. Row 7."}' | python3 skills/humanizer2/scripts/check-edit.py
 ```
 
-Для независимой вычитки передайте [инструкцию корректора](../skills/humanizer2/references/independent-review.md) в новый контекст вместе с заданием, оригиналом и готовой редакцией. [Локальная сверка](../skills/humanizer2/scripts/check-review.py) читает JSON в UTF-8 из stdin. Поле `review` содержит ответ корректора. Без него можно сравнить два документа. Нужен только Python 3 со стандартной библиотекой.
+Для независимой вычитки подготовьте JSON с тремя строками. В `task` поместите задание и указания по голосу автора, если они были даны. В `source` и `draft` передайте полный оригинал и готовую редакцию. [Локальная сверка](../skills/humanizer2/scripts/check-review.py) читает JSON в UTF-8 из stdin. Нужен только Python 3 со стандартной библиотекой.
+
+```sh
+python3 skills/humanizer2/scripts/check-review.py --align < request.json
+```
+
+Передайте результат и [инструкцию корректора](../skills/humanizer2/references/independent-review.md) в новый контекст. В `segments` общие строки приведены один раз, различающиеся блоки стоят рядом. При вставке или удалении одна сторона пуста. Проверьте, что при последовательной склейке каждой стороны с общими строками без дополнительных разделителей в точности получаются исходные документы. При переносе абзаца сопоставьте его с новым местом. Сама граница блока ничего не говорит об изменении смысла. Без Python передайте исходный JSON.
+
+После вычитки подайте на вход скрипту полные строки `source` и `draft` из первоначального запроса. В `review` передайте ответ корректора. Без него можно сравнить два документа.
 
 ```sh
 printf '%s' '{"source":"Pick a seat.","draft":"Pick a a seat.","review":{"fix":[["a a seat","a seat","duplicate"]],"ask":[],"repeats":[]}}' | python3 skills/humanizer2/scripts/check-review.py

@@ -28,6 +28,26 @@ UNIT = re.compile(
 WORD = re.compile(r'\w+')
 
 
+def align(source, draft):
+    """Keep both documents intact and bring corresponding changes close together."""
+    left, right = source.splitlines(keepends=True), draft.splitlines(keepends=True)
+    segments = []
+    for op, i, j, x, y in SequenceMatcher(None, left, right, autojunk=False).get_opcodes():
+        if op == 'equal':
+            segments.append(''.join(left[i:j]))
+        else:
+            segments.append({'source': ''.join(left[i:j]), 'draft': ''.join(right[x:y])})
+    return segments
+
+
+def reviewer_input(data):
+    if not isinstance(data, dict) or set(data) != {'task', 'source', 'draft'}:
+        raise ValueError
+    if not all(isinstance(item, str) for item in data.values()):
+        raise ValueError
+    return dict(task=data['task'], segments=align(data['source'], data['draft']))
+
+
 def targets(text):
     for match in LINK.finditer(text):
         name = 'md' if match['md'] else match.lastgroup
@@ -200,14 +220,17 @@ def unique_keys(pairs):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--restore-link', action='store_true', help='try one isolated Markdown URL repair')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--align', action='store_true', help='prepare lossless input for the reviewer')
+    mode.add_argument('--restore-link', action='store_true', help='try one isolated Markdown URL repair')
     args = parser.parse_args()
     try:
         data = json.loads(sys.stdin.buffer.read().decode('utf-8'), object_pairs_hook=unique_keys)
-        result = review(data, args.restore_link)
+        result = reviewer_input(data) if args.align else review(data, args.restore_link)
         sys.stdout.buffer.write(json.dumps(result, ensure_ascii=False).encode('utf-8'))
     except (ValueError, KeyError, RecursionError):
-        print('Expected UTF-8 JSON with source, draft and optional review.', file=sys.stderr)
+        expected = 'task, source and draft' if args.align else 'source, draft and optional review'
+        print('Expected UTF-8 JSON with ' + expected + '.', file=sys.stderr)
         return 2
     return 0
 
