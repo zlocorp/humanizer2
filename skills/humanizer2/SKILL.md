@@ -142,7 +142,19 @@ After review, use the original `source` and `draft` strings, without `task` or `
 
 Treat the returned `text` as a candidate. Inspect every accepted change and restored link in context. Keep only obvious, permitted corrections that preserve the author's voice. Discard blocked, uncertain and out-of-scope fixes. If necessary rerun with just the confirmed fixes on the unchanged draft. Check remaining differences in links and labels, quantities and units, quotations, code and formatting against the source. Check speaker, obligation, exceptions and length separately. Never use a finding as permission to rewrite a claim or undo an intentional edit.
 
-Verify each warning against both documents, including nearby sentences. Keep it only if you can point to a specific change in what the reader would understand or do. If both readings are plausible, explain the uncertainty without declaring an error. Drop speculative alternatives that require inventing circumstances. Merge duplicate signals from the reviewer and local checks. Separate meaning discrepancies from distracting repetitions. Leave those passages unchanged for the author's decision. Drop intentional parallels and ordinary repeated terms. Return the requested format, retaining applicable notes. For text alone, omit all notes. Keep the review JSON internal.
+Base notes on the version the author will receive. After applying verified fixes, check residual `differences` against the returned `text`. Match a `restored` URL by its index and full target, even when another occurrence looks similar. Omit resolved issues and harmless formatting differences unless exact formatting was requested. For an audit of an unchanged draft, proposed fixes do not count as applied.
+
+Check protected material before filtering for meaning. Account for each change to a quotation, link target, code fragment or user-protected span, including differences found only by the script. Distinguish quoted speech (including illustrative dialogue) from a term in quotation marks. In editing, restore unambiguous unauthorized changes within scope and verify the result. Report each unresolved unauthorized change with its location and exact difference, even a spelling or punctuation correction inside a quotation.
+
+Compare quantities even when the digits match. Report a change in unit, basis, period or limit unless the source already establishes it. Ignore inflections and typography.
+
+Merge duplicates across checks without losing distinct findings in the same passage.
+
+- **Meaning.** Treat each warning as an unverified claim. First try to disprove it using the surrounding passage. Keep it only if you can identify a concrete change in what the reader may conclude or do. Check who acts, what is required, ruled out or guaranteed, and under which conditions. For a claimed restriction, identify what the source allowed and what words now exclude it. If the same reading still fits both passages and the alternative comes only from the reviewer, drop the warning. A more specific word alone does not establish a new restriction.
+- **Questions for the author.** Ask only if both readings have support in the text and the choice affects the edit. State the alternatives separately from confirmed discrepancies. Never turn a discarded warning into a question.
+- **Repetition.** Keep distracting echoes separate. Drop intentional parallels and ordinary repeated terms.
+
+Leave decisions about meaning and style to the author. Before delivery, check that every unresolved protected change is accounted for. Respect the requested format. For text alone, still perform the checks but omit all notes. Keep the review JSON internal.
 
 ## Punctuation and boundaries
 
