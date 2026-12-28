@@ -1,4 +1,4 @@
-"""Exercise the optional local proofreader without any model or network access."""
+"""Exercise local edit checks and optional proofreading without any model or network access."""
 
 import json
 from pathlib import Path
@@ -64,14 +64,47 @@ class IndependentReviewTests(unittest.TestCase):
             self.assertEqual(result.returncode, 2)
             self.assertEqual(result.stdout, b'')
 
-    def test_only_optional_section_uses_bundled_files(self):
+    def test_local_comparison_is_shared_but_reviewer_is_opt_in(self):
         skill = (SKILL / 'SKILL.md').read_text(encoding='utf-8')
         start = skill.index('### Optional independent review')
         end = skill.index('\n## ', start)
-        for path in ('references/independent-review.md', 'scripts/check-review.py'):
+        light = skill[skill.index('### Light edit only'):skill.index('### Completing the requested operation')]
+        reviewer = 'references/independent-review.md'
+        script = 'scripts/check-review.py'
+        for path in (reviewer, script):
             self.assertTrue((SKILL / path).is_file())
             self.assertIn('(' + path + ')', skill[start:end])
-            self.assertNotIn(path, skill[:start] + skill[end:])
+        self.assertNotIn(reviewer, skill[:start] + skill[end:])
+        self.assertIn(script + ' --light-edit', light)
+        self.assertNotIn('--align', light)
+        self.assertNotIn('--restore-link', light)
+
+    def test_light_edit_reports_differences_without_rewriting(self):
+        source = '«Нет» [зал](#hall) 8 часов `id` А+Б А+Б'
+        draft = '«Да» [залы](#room) 8 минут `ID` А+Б'
+        data = dict(source=source, draft=draft, protected=['А+Б'])
+        result = invoke(json.dumps(data).encode(), '--light-edit')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        output = json.loads(result.stdout)
+        self.assertEqual(set(output), {'differences'})
+        fields = {d['field']: d for d in output['differences']}
+        self.assertEqual(set(fields), {'quotes', 'links', 'labels', 'units', 'code', 'protected'})
+        self.assertEqual(fields['protected']['source'], ['А+Б'])
+        self.assertEqual(fields['protected']['draft'], [])
+
+    def test_light_edit_tracks_order_overlap_and_permits_surrounding_edits(self):
+        for text, changed in [('Now, aaa B', False), ('Now aa B', True), ('Now B aaa', True)]:
+            data = dict(source='Now aaa B', draft=text, protected=['aa', 'B', 'aa'])
+            result = invoke(json.dumps(data).encode(), '--light-edit')
+            self.assertEqual(bool(json.loads(result.stdout)['differences']), changed)
+
+    def test_light_edit_rejects_bad_locks_and_mixed_modes(self):
+        for extra in [{'protected': x} for x in ('a', [1], [''], ['b'])] + [{'review': {}}, {'task': 'x'}]:
+            raw = json.dumps(dict(source='a', draft='a', **extra)).encode()
+            result = invoke(raw, '--light-edit')
+            self.assertEqual((result.returncode, result.stdout), (2, b''))
+        for flag in ['--align', '--restore-link']:
+            self.assertEqual(invoke(b'{}', '--light-edit', flag).returncode, 2)
 
     def test_only_local_repairs(self):
         text = 'We we leave.\r\nВ окне в окне гавань. **Свет **в оокне.\n'

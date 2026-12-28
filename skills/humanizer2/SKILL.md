@@ -108,7 +108,11 @@ Reread repairs in context for references, transitions and repetition. Check any 
 
 ### Light edit only
 
-**Для длинного текста работай с исходником по абзацам.** Оставь на месте все слова, кроме тех, в которых нашёл ошибку или можешь показать неясность. Не переписывай весь абзац из-за одной ошибки. Если предложение тяжеловесно, но понятно, ограничься вычиткой.
+**Для длинного текста работай с исходником по абзацам.** Оставь на месте все слова, кроме тех, в которых нашёл ошибку или можешь показать неясность. Не переписывай весь абзац из-за одной ошибки. Если предложение тяжеловесно, но понятно, ограничься вычиткой. Не достраивай оборванный фрагмент по догадке.
+
+**Перед выдачей сверь смысл каждой замены в контексте.** К чему относилось уточнение и к чему оно относится теперь? Проверь, кто выполняет действие, что именно оценивают и меняется ли требование к результату. Сохрани степень уверенности, даже если общий совет остался прежним. Не превращай соседство фактов в причину, а один из возможных смыслов в единственный. Если сдвиг внесла правка, верни исходные слова в этом месте, сохрани независимые исправления. Равнозначный оборот не требует ещё одной правки или вопроса автору.
+
+With local Python 3, run [check-review.py](scripts/check-review.py) in the same edit, without a reviewer. From this skill's directory, pipe UTF-8 JSON with the full `source` and `draft` strings (document only) to `python3 scripts/check-review.py --light-edit`. Include any explicitly locked passages as exact source strings in `protected`. Inspect `differences` in context. Check link targets and labels, numbers with units, periods and limits, quotations, code and locked passages against their original occurrences. Keep requested changes and harmless typography. Restore unintended changes locally and verify the repaired text. The script only reports differences. Without tools, do the same comparison directly. Keep checks private and never request another model call for this step.
 
 For a literary reprint, treat the author’s syntax, particles and rhythm as part of the wording to preserve. Keep an already grammatical turn of phrase verbatim unless the user asks for modernization.
 

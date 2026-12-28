@@ -1,4 +1,4 @@
-"""Check an optional review against two immutable documents. UTF-8 JSON in and out."""
+"""Compare an edit or check an optional review. UTF-8 JSON in and out."""
 # Copyright (c) 2026 zlocorp. SPDX-License-Identifier: GPL-3.0-only
 
 import argparse
@@ -90,6 +90,28 @@ def changes(before, after):
             if op != 'equal':
                 yield dict(field=key, source_index=i+1, draft_index=x+1,
                            source=left[i:j], draft=right[x:y])
+
+
+def light_edit(data):
+    """Report differences without applying edits or echoing the whole draft."""
+    if not isinstance(data, dict) or set(data) - {'source', 'draft', 'protected'}:
+        raise ValueError
+    source, draft = data['source'], data['draft']
+    locked = data.get('protected', [])
+    if not isinstance(source, str) or not isinstance(draft, str) or not isinstance(locked, list):
+        raise ValueError
+    if any(not isinstance(span, str) or not span or span not in source for span in locked):
+        raise ValueError
+
+    def collect(text):
+        result = fields(text)
+        # Count repeated and overlapping passages in document order.
+        hits = [(m.start(), span) for span in set(locked)
+                for m in re.finditer(r'(?=' + re.escape(span) + ')', text)]
+        result['protected'] = [span for _, span in sorted(hits)]
+        return result
+
+    return {'differences': list(changes(collect(source), collect(draft)))}
 
 
 def restore_link(source, text):
@@ -221,15 +243,21 @@ def unique_keys(pairs):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--light-edit', action='store_true', help='compare documents and optional protected passages')
     mode.add_argument('--align', action='store_true', help='prepare lossless input for the reviewer')
     mode.add_argument('--restore-link', action='store_true', help='try one isolated Markdown URL repair')
     args = parser.parse_args()
     try:
         data = json.loads(sys.stdin.buffer.read().decode('utf-8'), object_pairs_hook=unique_keys)
-        result = reviewer_input(data) if args.align else review(data, args.restore_link)
+        if args.light_edit:
+            result = light_edit(data)
+        else:
+            result = reviewer_input(data) if args.align else review(data, args.restore_link)
         sys.stdout.buffer.write(json.dumps(result, ensure_ascii=False).encode('utf-8'))
     except (ValueError, KeyError, RecursionError):
         expected = 'task, source and draft' if args.align else 'source, draft and optional review'
+        if args.light_edit:
+            expected = 'source, draft and optional protected list of nonempty source passages'
         print('Expected UTF-8 JSON with ' + expected + '.', file=sys.stderr)
         return 2
     return 0
