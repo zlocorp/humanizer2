@@ -98,6 +98,36 @@ class IndependentReviewTests(unittest.TestCase):
             result = invoke(json.dumps(data).encode(), '--light-edit')
             self.assertEqual(bool(json.loads(result.stdout)['differences']), changed)
 
+    def test_wording_signals_are_local_to_light_edit(self):
+        for source, draft in [
+            ('Не отправлять', 'Отправлять'), ('Платить можно', 'Платить нужно'),
+            ('Только утром', 'Утром'), ('Реже', 'Чаще'), ('Из-за отмены', 'После отмены'),
+            ('They might leave', 'They leave'), ("Don't go", 'Go'),
+            ('It froze because it rained', 'It froze after it rained'),
+        ]:
+            with self.subTest(source=source):
+                data = json.dumps(dict(source=source, draft=draft)).encode()
+                result = json.loads(invoke(data, '--light-edit').stdout)
+                self.assertIn('qualifier', [d['field'] for d in result['differences']])
+                self.assertEqual(check(source, draft)['differences'], [])
+
+    def test_wording_signals_skip_formatting_and_protected_content(self):
+        source = 'May I? «Нельзя» `must` [ok](#never)'
+        draft = 'may I! «Можно» `might` [ok](#always)'
+        data = json.dumps(dict(source=source, draft=draft)).encode()
+        result = json.loads(invoke(data, '--light-edit').stdout)
+        self.assertEqual({d['field'] for d in result['differences']}, {'quotes', 'code', 'links'})
+
+    def test_omissions_include_short_sentences_and_long_fragments(self):
+        for deleted, flagged in [('Ждите. ', True), ('Снег идёт. ', True),
+                                 ('вход со стороны старого парка ', True), ('просто ', False)]:
+            data = dict(source='Старт. ' + deleted + 'Финиш.', draft='Старт. Финиш.')
+            result = json.loads(invoke(json.dumps(data).encode(), '--light-edit').stdout)
+            found = [d for d in result['differences'] if d['field'] == 'omission']
+            self.assertEqual(bool(found), flagged)
+            if flagged:
+                self.assertEqual(found[0]['source_index'], 2)
+
     def test_light_edit_rejects_bad_locks_and_mixed_modes(self):
         for extra in [{'protected': x} for x in ('a', [1], [''], ['b'])] + [{'review': {}}, {'task': 'x'}]:
             raw = json.dumps(dict(source='a', draft='a', **extra)).encode()

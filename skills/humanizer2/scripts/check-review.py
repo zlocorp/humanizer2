@@ -92,6 +92,50 @@ def changes(before, after):
                            source=left[i:j], draft=right[x:y])
 
 
+# Surface cues for inspection, never automatic repairs or proof of a change in meaning.
+QUALIFIER = re.compile(
+    r"из-за|не|нет|нельзя|только|кроме|если|без|лишь|обязан[аы]?|долж(?:ен|на|но|ны)|нужно|надо|"
+    r"необходимо|можно|может|могут|мог(?:л[аио])?|возможно|вероятно|всегда|никогда|"
+    r"больше|меньше|выше|ниже|реже|чаще|более|менее|поэтому|поскольку|потому|вследствие|"
+    r"\w+n['’]t|not|never|no|only|except|unless|without|if|must|shall|should|can|cannot|could|may|might|"
+    r"possibly|probably|always|more|less|fewer|higher|lower|because|therefore|hence"
+)
+PROSE_WORD = re.compile(r"из-за\b|\w+n['’]t\b|\w+", re.I)
+
+
+def wording_changes(source, draft):
+    """Locate changed cues and possible omissions by word position in visible prose."""
+    def tokens(text):
+        visible = TAG.sub(' ', LINK.sub(lambda m: m['label'] or ' ', CODE.sub(' ', text)))
+        visible = QUOTE.sub(' ', visible)
+        return visible, list(PROSE_WORD.finditer(visible))
+
+    text, left = tokens(source)
+    _, right = tokens(draft)
+    a, b = ([m[0].casefold() for m in side] for side in (left, right))
+    if a == b:
+        return
+    # For long documents, avoid matching every occurrence of frequent words.
+    matcher = SequenceMatcher(None, a, b, autojunk=max(len(a), len(b)) > 4000)
+    for op, i, j, x, y in matcher.get_opcodes():
+        if op == 'equal':
+            continue
+        if any(QUALIFIER.fullmatch(w) for w in a[i:j] + b[x:y]):
+            field = 'qualifier'
+        elif op == 'delete':
+            before = text[left[i-1].end():left[i].start()] if i else ''
+            after = text[left[j-1].end():left[j].start()] if j < len(left) else ''
+            starts = i == 0 or re.search(r'[.!?…\n]', before)
+            ends = j == len(left) or re.search(r'[.!?…\n]', after)
+            if j - i < 5 and not (starts and ends):
+                continue
+            field = 'omission'
+        else:
+            continue
+        yield dict(field=field, source_index=i+1, draft_index=x+1,
+                   source=[m[0] for m in left[i:j]], draft=[m[0] for m in right[x:y]])
+
+
 def light_edit(data):
     """Report differences without applying edits or echoing the whole draft."""
     if not isinstance(data, dict) or set(data) - {'source', 'draft', 'protected'}:
@@ -111,7 +155,9 @@ def light_edit(data):
         result['protected'] = [span for _, span in sorted(hits)]
         return result
 
-    return {'differences': list(changes(collect(source), collect(draft)))}
+    differences = list(changes(collect(source), collect(draft)))
+    differences.extend(wording_changes(source, draft))
+    return {'differences': differences}
 
 
 def restore_link(source, text):
